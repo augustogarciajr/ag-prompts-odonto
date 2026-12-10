@@ -25,3 +25,14 @@ Cola a resposta da IA (formato `SLIDE 1 / Título / Texto / Destaque / Imagem`, 
 - `assets/fontes`: Cormorant Garamond e Jost (woff2, subconjunto latino)
 - `assets/fotos`: fotos da clínica, extraídas do site institucional
 - `assets/logo`: monograma e logomarca completa em três cores
+
+## api: servidor (funções da Vercel)
+
+Só funcionam com as variáveis de ambiente configuradas no projeto da Vercel.
+
+- `APP_SENHA`: senha do app (obrigatória; protege as três funções)
+- `ANTHROPIC_API_KEY`: chave da API do Claude (`api/gerar.js` escreve slides, legendas e roteiros)
+- `PEXELS_API_KEY`: chave gratuita do Pexels (`api/foto.js` busca fotos; `api/imagem.js` baixa a escolhida)
+- `MODELO_IA`: opcional, troca o modelo (padrão `claude-sonnet-5-5`)
+
+Sem as variáveis, o app continua funcionando como antes: monta o prompt e os slides, e as funções respondem que falta configurar.

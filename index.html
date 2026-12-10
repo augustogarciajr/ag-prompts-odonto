@@ -171,6 +171,13 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
 .rx-top.com{padding-right:90px}
 .anx{font-size:14px;color:var(--mut);margin-top:10px;text-align:center}
 .btn.alt{background:var(--blue)}
+.ia{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.ia label{display:block;font-size:14px;font-weight:700;margin:10px 0 6px}
+.ia input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);-webkit-appearance:none;appearance:none}
+.ia .anx{text-align:left;min-height:1.4em}
+.ia-res{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--soft)}
+.ia-res pre{margin:0;max-height:46vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Manrope,system-ui,sans-serif}
+.ia-res .btn{margin-top:10px}
 </style>
 </head>
 <body>
@@ -306,6 +313,16 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
         <button type="button" class="btn" data-act="copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span class="cp-t">Copiar prompt</span></button>
         <p class="anx" id="rx-anx" hidden></p>
         <button type="button" class="btn alt" id="enviar" data-act="enviar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>Enviar prompt e fotos para um app</button>
+        <div class="ia" id="ia">
+          <button type="button" class="btn" id="bia" data-act="ia">Gerar com a IA</button>
+          <div id="ia-senha-box" hidden><label for="senha">Senha do app</label><input type="password" id="senha" autocomplete="current-password"></div>
+          <p class="anx" id="ia-msg" role="status"></p>
+          <div class="ia-res" id="ia-res" hidden>
+            <pre id="ia-txt"></pre>
+            <button type="button" class="btn alt" data-act="iacopiar">Copiar o texto</button>
+            <button type="button" class="btn" id="ia-slides" data-act="iaslides" hidden>Montar os slides com este texto</button>
+          </div>
+        </div>
         <p class="ias" id="ir-slides" hidden>Com a resposta da IA em mãos: <a href="slides.html">Montar os slides</a></p>
         <p class="ias">Depois, abra: <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></p>
       </div>
@@ -858,6 +875,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     var slidesFmt = S.fmt === 'arte' || S.fmt === 'stories';
     if (slidesFmt) { uso += ' Depois, cole a resposta em “Montar os slides”.'; }
     $('ir-slides').hidden = !slidesFmt;
+    $('ia').hidden = S.fmt === 'foto';
     $('rx-uso').textContent = uso;
     $('rx-anx').textContent = partes.length ? 'Anexos: ' + partes.join(' + ') : '';
     $('rx-anx').hidden = !partes.length;
@@ -934,6 +952,40 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     } catch (e) { /* ignora */ }
     if (p.scrollIntoView) { p.scrollIntoView(true); }
     toast('Não consegui copiar sozinho. O texto ficou selecionado: use Copiar do seu aparelho.');
+  }
+
+  /* ---------- geração automática (servidor da Vercel) ---------- */
+  var SENHA_KEY = 'agPromptsOdonto.senha', iaTexto = '';
+  function lerSenha() { try { return localStorage.getItem(SENHA_KEY) || ''; } catch (e) { return ''; } }
+  function guardaSenha(v) { try { if (v) { localStorage.setItem(SENHA_KEY, v); } else { localStorage.removeItem(SENHA_KEY); } } catch (e) { /* sem armazenamento */ } }
+  function iaMsg(t, erro) { var m = $('ia-msg'); m.textContent = t || ''; m.style.color = erro ? 'var(--pink)' : ''; }
+  function gerarIA() {
+    var senha = lerSenha() || $('senha').value, bt = $('bia');
+    if (!senha) { $('ia-senha-box').hidden = false; $('senha').focus(); iaMsg('Digite a senha do app para usar a IA.'); return; }
+    bt.disabled = true; bt.textContent = 'Gerando…'; iaMsg('A IA está escrevendo. Leva de 10 a 40 segundos.');
+    function volta() { bt.disabled = false; bt.textContent = 'Gerar com a IA'; }
+    fetch('/api/gerar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ senha: senha, prompt: montarPrompt() }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, st: r.status, j: j }; }); })
+      .then(function (x) {
+        volta();
+        if (x.st === 401) { guardaSenha(''); $('senha').value = ''; $('ia-senha-box').hidden = false; $('senha').focus(); iaMsg(x.j.erro || 'Senha incorreta.', true); return; }
+        if (!x.ok || !x.j.texto) { iaMsg(x.j.erro || 'Não consegui gerar agora.', true); return; }
+        guardaSenha(senha); $('ia-senha-box').hidden = true;
+        iaTexto = x.j.texto; $('ia-txt').textContent = iaTexto; $('ia-res').hidden = false;
+        $('ia-slides').hidden = !(S.fmt === 'arte' || S.fmt === 'stories');
+        iaMsg('Pronto. Revise antes de publicar.');
+      }, function () { volta(); iaMsg('Sem conexão com o servidor. Tente de novo.', true); });
+  }
+  function iaCopiar() {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(iaTexto).then(function () { toast('Texto copiado.'); }, function () { toast('Não consegui copiar. Selecione o texto e copie.'); }); }
+    else { toast('Não consegui copiar. Selecione o texto e copie.'); }
+  }
+  function iaSlides() {
+    var c = {};
+    try { c = JSON.parse(localStorage.getItem('agSlides.v1') || '{}') || {}; } catch (e) { c = {}; }
+    c.fmt = S.fmt === 'stories' ? 'stories' : 'feed'; c.raw = iaTexto; c.legenda = ''; c.slides = []; c.tema = c.tema || 'escuro';
+    try { localStorage.setItem('agSlides.v1', JSON.stringify(c)); } catch (e) { /* ignora */ }
+    location.href = 'slides.html?auto=1';
   }
 
   function copiar() {
@@ -1099,6 +1151,9 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     else if (a === 'logo') { $('logofile').click(); }
     else if (a === 'rmlogo') { logo = ''; saveLogo(); render(); }
     else if (a === 'enviar') { enviar(); }
+    else if (a === 'ia') { gerarIA(); }
+    else if (a === 'iacopiar') { iaCopiar(); }
+    else if (a === 'iaslides') { iaSlides(); }
     else if (a === 'rmfoto') {
       var id = parseInt(b.getAttribute('data-id'), 10), nova = [], i;
       for (i = 0; i < fotos.length; i++) { if (fotos[i].id !== id) { nova.push(fotos[i]); } }
