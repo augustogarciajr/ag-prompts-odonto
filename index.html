@@ -239,7 +239,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
       <span class="lab" id="l-temas">Tema</span>
       <div class="temas" id="temas" role="group" aria-labelledby="l-temas"></div>
       <div class="f"><label for="livre">Ou escreva o seu tema</label><input id="livre" type="text" maxlength="140" placeholder="Ex.: cuidados com o aparelho no Carnaval" autocomplete="off"></div>
-      <div class="f" id="f-caso" hidden><label for="caso">Dados do caso (opcional)</label><textarea id="caso" rows="4" maxlength="700" placeholder="Ex.: paciente adulta, queixa de dentes apinhados e sorriso estreito; alinhadores por 14 meses; relatou mais segurança para sorrir"></textarea></div>
+      <div class="f" id="f-caso" hidden><label for="caso">Dados do caso (opcional, sem identificar o paciente)</label><textarea id="caso" rows="4" maxlength="700" placeholder="Ex.: paciente adulta, queixa de dentes apinhados e sorriso estreito; alinhadores por 14 meses; relatou mais segurança para sorrir"></textarea></div>
     </section>
 
     <section class="step" id="passo3" aria-labelledby="t3">
@@ -973,7 +973,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
         guardaSenha(senha); $('ia-senha-box').hidden = true;
         iaTexto = x.j.texto; $('ia-txt').textContent = iaTexto; $('ia-res').hidden = false;
         $('ia-slides').hidden = !(S.fmt === 'arte' || S.fmt === 'stories');
-        iaMsg('Pronto. Revise antes de publicar.');
+        iaMsg('Pronto' + (x.j.via ? ', escrito pelo ' + x.j.via : '') + '. Revise antes de publicar.');
       }, function () { volta(); iaMsg('Sem conexão com o servidor. Tente de novo.', true); });
   }
   function iaCopiar() {

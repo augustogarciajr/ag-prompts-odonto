@@ -1,38 +1,43 @@
 'use strict';
 const { conferirSenha, corpo } = require('./_util');
+const { gemini, temCF, cfTexto } = require('./_ia');
 
-/* Recebe o prompt montado pelo app e devolve o texto escrito pela IA (Claude). */
+/* Recebe o prompt montado pelo app e devolve o texto escrito pela IA.
+   Primeiro o Gemini grátis; se ele falhar ou a cota do dia acabar, o Llama grátis da Cloudflare. */
 module.exports = async function (req, res) {
   if (req.method !== 'POST') { res.status(405).json({ erro: 'Método não permitido.' }); return; }
   const b = corpo(req);
   const falha = await conferirSenha(b.senha);
   if (falha) { res.status(falha.status).json({ erro: falha.erro }); return; }
 
-  const chave = process.env.ANTHROPIC_API_KEY;
-  if (!chave) { res.status(503).json({ erro: 'A chave da IA ainda não foi configurada na Vercel (ANTHROPIC_API_KEY).' }); return; }
-
   const prompt = String(b.prompt || '').trim();
   if (prompt.length < 40 || prompt.length > 14000) { res.status(400).json({ erro: 'Prompt inválido.' }); return; }
 
-  try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': chave, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({
-        model: process.env.MODELO_IA || 'claude-sonnet-5-5',
-        max_tokens: 3500,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
-    const j = await r.json().catch(function () { return {}; });
-    if (!r.ok) {
-      res.status(502).json({ erro: (j.error && j.error.message) ? 'A IA recusou: ' + j.error.message : 'A IA não respondeu.' });
+  const temGemini = !!process.env.GEMINI_API_KEY;
+  if (!temGemini && !temCF()) {
+    res.status(503).json({ erro: 'Nenhuma IA configurada. Coloque GEMINI_API_KEY (ou CF_ACCOUNT_ID e CF_API_TOKEN) na Vercel.' });
+    return;
+  }
+
+  let erroGemini = null;
+  if (temGemini) {
+    try {
+      const g = await gemini(prompt);
+      res.status(200).json({ texto: g.texto, via: 'Gemini' });
+      return;
+    } catch (e) { erroGemini = e; }
+  }
+
+  if (temCF()) {
+    try {
+      const t = await cfTexto([{ role: 'user', content: prompt }], 3000);
+      res.status(200).json({ texto: t, via: 'Cloudflare' });
+      return;
+    } catch (e) {
+      res.status(e.status || 502).json({ erro: (erroGemini ? erroGemini.message + ' ' : '') + e.message });
       return;
     }
-    const texto = (j.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('\n').trim();
-    if (!texto) { res.status(502).json({ erro: 'A IA devolveu uma resposta vazia.' }); return; }
-    res.status(200).json({ texto: texto });
-  } catch (e) {
-    res.status(502).json({ erro: 'Não consegui falar com a IA agora.' });
   }
+
+  res.status(erroGemini.status || 502).json({ erro: erroGemini.message });
 };

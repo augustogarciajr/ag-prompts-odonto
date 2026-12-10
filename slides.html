@@ -97,8 +97,9 @@ input[type=file]{font-size:15px;max-width:100%}
 .bar-info span{font-size:13px;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:92px;z-index:40;max-width:min(92vw,440px);padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;line-height:1.4;text-align:center;opacity:0;transform:translate(-50%,12px);transition:opacity .2s,transform .2s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.bp{margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.bp,.bc{margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
 .bp .row input{min-height:48px}
+.bc textarea,.bc select{margin-bottom:2px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px}
 .gal button{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:3/4;background:var(--bg)}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
@@ -698,7 +699,7 @@ input[type=file]{font-size:15px;max-width:100%}
           '<button type="button" data-a="rm" aria-label="Remover slide">×</button></div></div>' +
           '<div class="two"><div><label class="fl" for="k' + i + '">Modelo</label><select id="k' + i + '" data-f="kind">' + opcoesKind(s.kind) + '</select></div>' +
           '<div><label class="fl" for="p' + i + '">Foto</label><select id="p' + i + '" data-f="foto">' + opcoesFoto(s.foto) + '</select></div></div>' +
-          '<div class="row" style="margin-top:12px"><button type="button" class="b2" data-a="busca">Buscar foto na internet</button></div><div class="bp" hidden></div>' +
+          '<div class="row" style="margin-top:12px"><button type="button" class="b2" data-a="busca">Buscar foto na internet</button><button type="button" class="b2" data-a="cria">Criar imagem com IA</button></div><div class="bp" hidden></div><div class="bc" hidden></div>' +
           '<label class="fl" for="t' + i + '">Título</label><input type="text" id="t' + i + '" data-f="t" value="' + esc(s.t) + '" autocomplete="off">' +
           '<label class="fl" for="x' + i + '">Texto <small>(use “- ” no começo da linha para fazer uma lista)</small></label><textarea id="x' + i + '" data-f="x" rows="4">' + esc(s.x) + '</textarea>' +
           '<div class="two"><div><label class="fl" for="d' + i + '">Destaque <small>(em dourado e itálico)</small></label><input type="text" id="d' + i + '" data-f="d" value="' + esc(s.d) + '" autocomplete="off"></div>' +
@@ -883,6 +884,8 @@ input[type=file]{font-size:15px;max-width:100%}
       '<p class="hint">Fotos do Pexels, de uso livre. Não use foto de banco para mostrar resultado de tratamento.</p><p class="warn" hidden></p><div class="gal"></div>';
     bp.hidden = false;
   }
+  function guardaSenha(senha) { try { if (!senhaLida()) { localStorage.setItem('agPromptsOdonto.senha', senha); } } catch (e) { /* ignora */ } }
+  function renderUp() { $('up').innerHTML = UP.map(function (x) { return '<span>' + esc(x.n) + '</span>'; }).join(''); }
   function falhaApi(bp, x) {
     if (x.st === 401) { try { localStorage.removeItem('agPromptsOdonto.senha'); } catch (e) { /* ignora */ } }
     aviso(bp, (x.j && x.j.erro) || 'Não consegui agora. Tente de novo.');
@@ -895,7 +898,7 @@ input[type=file]{font-size:15px;max-width:100%}
     aviso(bp, ''); gal.innerHTML = '<p class="hint">Buscando…</p>';
     chamar('foto', { senha: senha, q: q }).then(lerResp).then(function (x) {
       if (!x.ok) { gal.innerHTML = ''; falhaApi(bp, x); return; }
-      try { if (!senhaLida()) { localStorage.setItem('agPromptsOdonto.senha', senha); } } catch (e) { /* ignora */ }
+      guardaSenha(senha);
       var fs = x.j.fotos || [], h = '', k;
       if (!fs.length) { gal.innerHTML = '<p class="hint">Nada encontrado. Tente outras palavras.</p>'; return; }
       for (k = 0; k < fs.length; k++) { h += '<button type="button" data-a="usa" data-u="' + esc(fs[k].full) + '" data-au="' + esc(fs[k].autor) + '" aria-label="Usar foto de ' + esc(fs[k].autor) + '"><img src="' + esc(fs[k].thumb) + '" alt="' + esc(fs[k].alt) + '" loading="lazy"></button>'; }
@@ -914,13 +917,52 @@ input[type=file]{font-size:15px;max-width:100%}
           var id = 'up' + (UP.length + 1);
           UP.push({ id: id, n: 'Pexels: ' + autor }); IMG[id] = im;
           ST.slides[i].foto = id; ST.slides[i].foco = 'auto';
-          $('up').innerHTML = UP.map(function (x) { return '<span>' + esc(x.n) + '</span>'; }).join('');
-          salvar(); construir(); toast('Foto aplicada ao slide ' + (i + 1) + '.');
+          renderUp(); salvar(); construir(); toast('Foto aplicada ao slide ' + (i + 1) + '.');
         };
         im.onerror = function () { aviso(bp, 'A foto veio com problema. Escolha outra.'); };
         im.src = u;
       });
     }, function () { aviso(bp, 'Sem conexão com o servidor.'); });
+  }
+
+  /* ---------- imagem criada por IA (Cloudflare, cota grátis diária) ---------- */
+  function abrirCria(card, i) {
+    var bc = card.querySelector('.bc'), s = ST.slides[i], m, q;
+    if (!bc.hidden) { bc.hidden = true; return; }
+    card.querySelector('.bp').hidden = true;
+    m = /Imagem sugerida:\s*([^·]+)/.exec(s.hint || ''); q = (m ? m[1] : s.t).trim();
+    bc.innerHTML = '<label class="fl" for="ci' + i + '" style="margin-top:0">Descreva a imagem</label>' +
+      '<textarea id="ci' + i + '" rows="3" maxlength="400">' + esc(q) + '</textarea>' +
+      '<label class="fl" for="ce' + i + '">Estilo</label><select id="ce' + i + '">' +
+      '<option value="foto">Foto realista</option><option value="textura">Fundo ou textura</option><option value="traco">Ilustração em traço dourado</option></select>' +
+      (senhaLida() ? '' : '<label class="fl" for="cs' + i + '">Senha do app</label><input type="password" id="cs' + i + '" autocomplete="current-password">') +
+      '<div class="row"><button type="button" class="b1" data-a="criar">Criar imagem</button></div>' +
+      '<p class="hint">Grátis até o limite do dia. Use para fundos, objetos e ambientes. Para pessoas, bocas e resultados, use fotos reais.</p><p class="warn" hidden></p>';
+    bc.hidden = false;
+  }
+  function criar(card, i) {
+    var bc = card.querySelector('.bc'), desc = bc.querySelector('textarea').value.trim(), estilo = bc.querySelector('select').value;
+    var senha = senhaDe(bc), bt = bc.querySelector('[data-a="criar"]');
+    if (!senha) { aviso(bc, 'Digite a senha do app.'); return; }
+    if (!desc) { aviso(bc, 'Descreva a imagem.'); return; }
+    aviso(bc, ''); bt.disabled = true; bt.textContent = 'Criando… (até 30 s)';
+    function volta() { bt.disabled = false; bt.textContent = 'Criar imagem'; }
+    chamar('criar-imagem', { senha: senha, desc: desc, estilo: estilo }).then(lerResp).then(function (x) {
+      volta();
+      if (!x.ok) { falhaApi(bc, x); return; }
+      if (!x.j.img) { aviso(bc, 'A IA não devolveu a imagem. Tente de novo.'); return; }
+      guardaSenha(senha);
+      var im = new Image();
+      im.onload = function () {
+        var id = 'up' + (UP.length + 1);
+        UP.push({ id: id, n: 'IA: ' + (desc.length > 30 ? desc.slice(0, 30) + '…' : desc) }); IMG[id] = im;
+        ST.slides[i].foto = id; ST.slides[i].foco = 'centro';
+        renderUp(); salvar(); construir();
+        toast('Imagem aplicada ao slide ' + (i + 1) + '. Para outra versão, crie de novo.');
+      };
+      im.onerror = function () { aviso(bc, 'A imagem veio com problema. Tente de novo.'); };
+      im.src = 'data:image/jpeg;base64,' + x.j.img;
+    }, function () { volta(); aviso(bc, 'Sem conexão com o servidor.'); });
   }
 
   function aoClicar(ev) {
@@ -937,7 +979,9 @@ input[type=file]{font-size:15px;max-width:100%}
     if (a === 'rm') { ST.slides.splice(i, 1); salvar(); construir(); }
     else if (a === 'sobe' && i > 0) { t = ST.slides[i - 1]; ST.slides[i - 1] = ST.slides[i]; ST.slides[i] = t; salvar(); construir(); }
     else if (a === 'desce' && i < ST.slides.length - 1) { t = ST.slides[i + 1]; ST.slides[i + 1] = ST.slides[i]; ST.slides[i] = t; salvar(); construir(); }
-    else if (a === 'busca') { abrirBusca(card, i); }
+    else if (a === 'busca') { card.querySelector('.bc').hidden = true; abrirBusca(card, i); }
+    else if (a === 'cria') { abrirCria(card, i); }
+    else if (a === 'criar') { criar(card, i); }
     else if (a === 'buscar') { buscar(card, i); }
     else if (a === 'usa') { usarFoto(card, i, b.getAttribute('data-u'), b.getAttribute('data-au')); }
     else if (a === 'baixa') { blobDe(i).then(function (bl) { baixaBlob(bl, nome(i)); }); }

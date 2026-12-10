@@ -26,13 +26,16 @@ Cola a resposta da IA (formato `SLIDE 1 / Título / Texto / Destaque / Imagem`, 
 - `assets/fotos`: fotos da clínica, extraídas do site institucional
 - `assets/logo`: monograma e logomarca completa em três cores
 
-## api: servidor (funções da Vercel)
+## api: servidor (funções da Vercel), tudo em planos grátis
 
-Só funcionam com as variáveis de ambiente configuradas no projeto da Vercel.
+Só funcionam com as variáveis de ambiente configuradas no projeto da Vercel. Nenhum serviço cobra enquanto não houver faturamento ativado na conta: ao passar do limite do dia, a função só avisa e para.
 
-- `APP_SENHA`: senha do app (obrigatória; protege as três funções)
-- `ANTHROPIC_API_KEY`: chave da API do Claude (`api/gerar.js` escreve slides, legendas e roteiros)
-- `PEXELS_API_KEY`: chave gratuita do Pexels (`api/foto.js` busca fotos; `api/imagem.js` baixa a escolhida)
-- `MODELO_IA`: opcional, troca o modelo (padrão `claude-sonnet-5-5`)
+- `APP_SENHA`: senha do app (obrigatória; protege todas as funções)
+- `GEMINI_API_KEY`: chave grátis do Google AI Studio (`api/gerar.js` escreve slides, legendas e roteiros; tenta vários modelos grátis em sequência)
+- `CF_ACCOUNT_ID` e `CF_API_TOKEN`: conta e token da Cloudflare com permissão Workers AI (`api/criar-imagem.js` cria imagens com FLUX.1 schnell; também é a reserva do texto, com Llama 3.3)
+- `PEXELS_API_KEY`: chave grátis do Pexels (`api/foto.js` busca fotos; `api/imagem.js` baixa a escolhida)
+- Opcionais: `MODELO_GEMINI` (lista de modelos separada por vírgula) e `MODELO_CF_TEXTO`
 
 Sem as variáveis, o app continua funcionando como antes: monta o prompt e os slides, e as funções respondem que falta configurar.
+
+Dados enviados ao plano grátis do Gemini podem ser usados pelo Google para melhorar os produtos dele. Não coloque nome nem dados que identifiquem pacientes.
