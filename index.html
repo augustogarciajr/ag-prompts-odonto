@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Ferramenta pessoal que monta prompts para o Instagram de dentistas e clínicas odontológicas. Escolha a especialidade, o formato (foto, arte, roteiro de Reels ou legenda) e o tema; nome, CRO, clínica, logomarca e fotos são opcionais. Copie o prompt pronto para o ChatGPT, o Claude ou o Gemini.">
 <meta name="description" content="Prompts para o Instagram do dentista: escolha a especialidade, o formato e o tema e copie um prompt pronto, com seus dados, logomarca e fotos.">
 <meta property="og:title" content="Prompts para o Instagram do dentista">
-<meta property="og:description" content="26 áreas da odontologia, 270 temas e 4 formatos. O prompt sai pronto, com seus dados, logomarca e fotos.">
+<meta property="og:description" content="26 áreas da odontologia, 270 temas e 5 formatos. O prompt sai pronto, com seus dados, logomarca e fotos.">
 <meta name="theme-color" content="#1f3fd8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -187,7 +187,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     <div class="stats">
       <div class="stat"><b id="n-areas">26</b><span>áreas da odontologia</span></div>
       <div class="stat"><b id="n-temas">270</b><span>temas prontos</span></div>
-      <div class="stat"><b>4</b><span>formatos</span></div>
+      <div class="stat"><b>5</b><span>formatos</span></div>
     </div>
   </div>
 </header>
@@ -306,6 +306,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
         <button type="button" class="btn" data-act="copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span class="cp-t">Copiar prompt</span></button>
         <p class="anx" id="rx-anx" hidden></p>
         <button type="button" class="btn alt" id="enviar" data-act="enviar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>Enviar prompt e fotos para um app</button>
+        <p class="ias" id="ir-slides" hidden>Com a resposta da IA em mãos: <a href="slides.html">Montar os slides</a></p>
         <p class="ias">Depois, abra: <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></p>
       </div>
     </div>
@@ -644,19 +645,17 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
       T.push('- Slide 1 (capa): título de até 8 palavras que desperte curiosidade e um subtítulo curto.');
       T.push('- Slides 2 a 6: uma ideia por slide, até 25 palavras cada, em sequência lógica.');
       T.push('- Slide 7: fechamento com uma chamada para ' + cta + (temAss ? ', e a assinatura' : '') + '.');
-      T.push('- Para cada slide, entregue o texto, a palavra ou frase a destacar e uma sugestão de imagem ou ilustração.');
-      if (temF) { T.push('- Use as fotos anexadas nos slides em que fizerem sentido e diga, em cada slide, qual imagem entra (pelo número).'); }
-      T.push('- Direção de arte: visual limpo, no máximo 2 fontes e 3 cores, texto grande e legível no celular e bastante respiro.');
-      T.push('Depois, escreva a legenda do post (até 800 caracteres, com até 5 hashtags).');
-      T.push('Se você gera imagens, crie a capa no formato 4:5, com o título bem legível, depois de me mostrar os textos.');
+      T.push('- O Título é uma frase curta e o Texto tem até 25 palavras. Em "Destaque", repita exatamente a palavra ou o trecho do Título que deve ficar em evidência. Para fazer uma lista, comece cada linha do Texto com "- ".');
+      if (temF) { T.push('- Nas linhas "Imagem", diga qual das fotos anexadas combina com o slide (pelo número).'); }
+      T.push('Não gere imagens e não comente nada. Responda só neste formato exato, porque vou colar o texto num montador de slides:');
+      T.push('SLIDE 1\nTítulo: (o título)\nTexto: (o texto)\nDestaque: (palavra ou trecho do título)\nImagem: (sugestão de foto ou ilustração)\n(repita para cada slide)\nLEGENDA\n(a legenda do post, até 800 caracteres, com até 5 hashtags)');
     } else if (S.fmt === 'arte') {
       T.push('Crie um post único (uma imagem) para o feed do Instagram sobre o tema ' + q + '.');
       T.push('- Formato vertical 4:5 (1080 × 1350 px).');
-      T.push('- Entregue o título da arte (até 8 palavras), uma linha de apoio (até 15 palavras), a sugestão de imagem ou ilustração e a direção de arte (fontes, cores e composição).');
-      if (temF) { T.push('- Use as fotos anexadas e diga qual imagem entra (pelo número).'); }
-      T.push('- Visual limpo, texto grande e legível no celular' + (temAss ? ' e a assinatura discreta no rodapé' : '') + '.');
-      T.push('Depois, escreva a legenda do post (até 800 caracteres, com até 5 hashtags), terminando com uma chamada para ' + cta + '.');
-      T.push('Se você gera imagens, crie a arte com o título bem legível.');
+      T.push('- O Título tem até 8 palavras e o Texto é uma linha de apoio de até 15 palavras. Em "Destaque", repita exatamente a palavra ou o trecho do Título que deve ficar em evidência.');
+      if (temF) { T.push('- Na linha "Imagem", diga qual das fotos anexadas combina com a arte (pelo número).'); }
+      T.push('Não gere imagens e não comente nada. Responda só neste formato exato, porque vou colar o texto num montador de slides:');
+      T.push('SLIDE 1\nTítulo: (o título)\nTexto: (a linha de apoio)\nDestaque: (palavra ou trecho do título)\nImagem: (sugestão de foto ou ilustração)\nLEGENDA\n(a legenda do post, até 800 caracteres, com até 5 hashtags, terminando com uma chamada para ' + cta + ')');
     } else if (S.fmt === 'reels') {
       var s60 = S.dur === '60';
       T.push('Crie o roteiro de um Reels de até ' + (s60 ? '60' : '30') + ' segundos sobre o tema ' + q + '.');
@@ -672,10 +671,11 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
       T.push('Crie uma sequência de Stories do Instagram sobre o tema ' + q + '.');
       T.push('- 5 a 7 telas verticais 9:16 (1080 × 1920 px).');
       T.push('- Tela 1: um gancho que faça a pessoa tocar para avançar. Última tela: chamada para ' + cta + '.');
-      T.push('- Para cada tela, entregue o texto (até 12 palavras), a imagem ou o vídeo sugerido e o recurso do Instagram (enquete, caixa de perguntas, quiz, contagem regressiva, link ou botão).');
+      T.push('- Cada tela tem um texto de até 12 palavras, uma imagem ou vídeo sugerido e um recurso do Instagram (enquete, caixa de perguntas, quiz, contagem regressiva, link ou botão).');
       T.push('- Inclua pelo menos uma tela com interação para as pessoas responderem.');
-      if (temF) { T.push('- Diga em quais telas entram as fotos anexadas (pelo número).'); }
-      T.push('Depois, sugira o melhor horário para postar e uma ideia de destaque para guardar a sequência.');
+      if (temF) { T.push('- Nas linhas "Imagem", diga qual das fotos anexadas entra em cada tela (pelo número).'); }
+      T.push('Não gere imagens e não comente nada. Responda só neste formato exato, porque vou colar o texto num montador de slides, e não escreva nada depois da última tela:');
+      T.push('TELA 1\nTexto: (o texto da tela)\nDestaque: (palavra ou trecho do texto)\nImagem: (imagem ou vídeo sugerido)\nRecurso: (recurso do Instagram)\n(repita para cada tela)');
     } else {
       T.push('Escreva a legenda de um post do Instagram sobre o tema ' + q + '.');
       T.push('- Primeira linha: um gancho de até 12 palavras que faça a pessoa parar de rolar o feed.');
@@ -855,6 +855,9 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     if (logo) { partes.push('logomarca'); }
     var uso = S.fmt === 'foto' ? 'cole no ChatGPT ou no Gemini, que geram imagens.' : 'copie e cole no ChatGPT, no Claude ou no Gemini.';
     if (partes.length) { uso += ' Anexe as mesmas imagens, na ordem do prompt.'; }
+    var slidesFmt = S.fmt === 'arte' || S.fmt === 'stories';
+    if (slidesFmt) { uso += ' Depois, cole a resposta em “Montar os slides”.'; }
+    $('ir-slides').hidden = !slidesFmt;
     $('rx-uso').textContent = uso;
     $('rx-anx').textContent = partes.length ? 'Anexos: ' + partes.join(' + ') : '';
     $('rx-anx').hidden = !partes.length;

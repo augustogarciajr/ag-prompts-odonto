@@ -1,7 +1,27 @@
 # AG Prompts Odonto
 
-App de página única (HTML + JavaScript, sem build) que monta prompts para o Instagram de dentistas, clínicas e especialidades odontológicas. Uso pessoal.
+Uso pessoal. Duas páginas estáticas (HTML + JavaScript, sem build), publicadas na Vercel direto da branch `main`.
 
-- 26 áreas, 270 temas, 4 formatos (foto, arte, Reels, legenda)
-- Dados, logomarca e fotos opcionais; dados e logomarca ficam só no aparelho, as fotos só na sessão
-- Publicação: Vercel, direto da branch `main`
+## index.html: prompts
+
+Monta prompts para o Instagram de dentistas, clínicas e especialidades odontológicas.
+
+- 26 áreas, 270 temas, 5 formatos (foto, arte, Reels, legenda, Stories)
+- Tipos de post: educativo, procedimento, caso clínico, bastidor e convite
+- Perfil do Instituto S.A. já preenchido; tudo é opcional e editável
+- Dados e logomarca ficam só no aparelho; as fotos só na sessão
+
+## slides.html: criador de slides
+
+Cola a resposta da IA (formato `SLIDE 1 / Título / Texto / Destaque / Imagem`, ou `TELA 1` para Stories) e gera PNGs 1080×1350 (feed) ou 1080×1920 (Stories) na identidade do Instituto S.A.: preto e dourado, Cormorant Garamond e Jost, logomarca e fotos da clínica.
+
+- Modelos: capa, conteúdo, destaque e fechamento (com WhatsApp, Instagram, endereço, nome e CRO)
+- Fundo preto ou claro
+- Baixa cada PNG, um .zip com todos, ou envia pelo compartilhamento do celular
+- Os dados da clínica vêm do app de prompts (mesmo navegador)
+
+## Pastas
+
+- `assets/fontes`: Cormorant Garamond e Jost (woff2, subconjunto latino)
+- `assets/fotos`: fotos da clínica, extraídas do site institucional
+- `assets/logo`: monograma e logomarca completa em três cores
