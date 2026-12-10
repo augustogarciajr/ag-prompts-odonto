@@ -72,8 +72,7 @@ h1{font-size:clamp(32px,5.4vw,50px);line-height:1.05;letter-spacing:-.025em;marg
 .picked span{display:block;font-size:13px;color:var(--mut);font-weight:600}
 .picked b{display:block;font-size:19px;line-height:1.25}
 
-.fmts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media (min-width:600px){.fmts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fmts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .fmt{display:grid;gap:6px;align-content:start;text-align:left;min-height:116px;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .fmt svg{width:28px;height:28px;color:var(--bluet)}
 .fmt b{font-size:16px;line-height:1.2}
@@ -99,7 +98,14 @@ h1{font-size:clamp(32px,5.4vw,50px);line-height:1.05;letter-spacing:-.025em;marg
 @media (min-width:600px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .f label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}
 .f input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);-webkit-appearance:none;appearance:none}
-.f input::placeholder,.search input::placeholder{color:var(--mut);opacity:.8}
+.f textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical;-webkit-appearance:none;appearance:none}
+.f textarea:focus{border-color:var(--bluet)}
+.f.wide{grid-column:1/-1}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:15px;font-weight:700;background:var(--bg)}
+.pill:hover{border-color:var(--bluet)}
+.pill[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.f input::placeholder,.f textarea::placeholder,.search input::placeholder{color:var(--mut);opacity:.8}
 .f input:focus,.search input:focus{border-color:var(--bluet)}
 
 .rx{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(12,22,51,.06),0 12px 32px rgba(12,22,51,.09)}
@@ -208,6 +214,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
         <button type="button" class="fmt" data-fmt="arte" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3.5" width="12.5" height="15" rx="2"/><path d="M4.5 6.5v12a2 2 0 0 0 2 2h9.5"/></svg><b>Arte</b><small>Carrossel ou post único</small></button>
         <button type="button" class="fmt" data-fmt="reels" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M10 8.5v7l6-3.5z"/></svg><b>Reels</b><small>Roteiro com gancho e falas</small></button>
         <button type="button" class="fmt" data-fmt="legenda" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 6.5h14M5 10.5h14M5 14.5h9M5 18.5h6"/></svg><b>Legenda</b><small>Texto pronto com hashtags</small></button>
+        <button type="button" class="fmt" data-fmt="stories" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><circle cx="12" cy="9.5" r="2.4"/><path d="M9 16.5h6"/></svg><b>Stories</b><small>Sequência de telas com interação</small></button>
       </div>
       <div class="opts" id="o-arte" hidden><div class="seg" role="group" aria-label="Tipo de arte"><button type="button" data-k="arte" data-v="carrossel">Carrossel</button><button type="button" data-k="arte" data-v="post">Post único</button></div></div>
       <div class="opts" id="o-reels" hidden><div class="seg" role="group" aria-label="Duração do Reels"><button type="button" data-k="dur" data-v="30">Até 30 s</button><button type="button" data-k="dur" data-v="60">Até 60 s</button></div></div>
@@ -216,9 +223,16 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
       <span class="lab" id="l-pub">Para quem</span>
       <div class="seg" role="group" aria-labelledby="l-pub"><button type="button" data-k="pub" data-v="pacientes">Pacientes</button><button type="button" data-k="pub" data-v="colegas">Colegas dentistas</button></div>
 
+      <div id="o-voz"><span class="lab" id="l-voz">Quem fala</span>
+      <div class="seg" role="group" aria-labelledby="l-voz"><button type="button" data-k="voz" data-v="clinica">A clínica</button><button type="button" data-k="voz" data-v="eu">Eu, dentista</button></div></div>
+
+      <div id="o-tipo"><span class="lab" id="l-tipo">Tipo de post</span>
+      <div class="pills" role="group" aria-labelledby="l-tipo"><button type="button" class="pill" data-k="tipo" data-v="educativo">Educativo</button><button type="button" class="pill" data-k="tipo" data-v="procedimento">Procedimento</button><button type="button" class="pill" data-k="tipo" data-v="caso">Caso clínico</button><button type="button" class="pill" data-k="tipo" data-v="bastidor">Bastidor</button><button type="button" class="pill" data-k="tipo" data-v="convite">Convite</button></div></div>
+
       <span class="lab" id="l-temas">Tema</span>
       <div class="temas" id="temas" role="group" aria-labelledby="l-temas"></div>
       <div class="f"><label for="livre">Ou escreva o seu tema</label><input id="livre" type="text" maxlength="140" placeholder="Ex.: cuidados com o aparelho no Carnaval" autocomplete="off"></div>
+      <div class="f" id="f-caso" hidden><label for="caso">Dados do caso (opcional)</label><textarea id="caso" rows="4" maxlength="700" placeholder="Ex.: paciente adulta, queixa de dentes apinhados e sorriso estreito; alinhadores por 14 meses; relatou mais segurança para sorrir"></textarea></div>
     </section>
 
     <section class="step" id="passo3" aria-labelledby="t3">
@@ -230,6 +244,9 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
         <div class="f"><label for="titulo">Título ou especialidade</label><input id="titulo" type="text" autocomplete="off" placeholder="Ex.: Ortodontista"></div>
         <div class="f"><label for="clinica">Nome da clínica</label><input id="clinica" type="text" autocomplete="organization" placeholder="Ex.: Clínica Sorriso Vivo"></div>
         <div class="f"><label for="cid">Cidade</label><input id="cid" type="text" autocomplete="address-level2" placeholder="Ex.: João Pessoa – PB"></div>
+        <div class="f"><label for="whats">WhatsApp</label><input id="whats" type="tel" autocomplete="off" placeholder="Ex.: (83) 99811-3136"></div>
+        <div class="f"><label for="insta">Instagram</label><input id="insta" type="text" autocomplete="off" placeholder="Ex.: @instituto.s.a"></div>
+        <div class="f wide"><label for="end">Endereço</label><input id="end" type="text" autocomplete="street-address" placeholder="Ex.: Av. Epitácio Pessoa, 1250, sala 201, Torre"></div>
         <div class="f" id="f-rt" hidden><label for="rt">Responsável técnico</label><input id="rt" type="text" autocomplete="off" placeholder="Ex.: Dr. João Lima, CRO-PB 5678"></div>
       </div>
 
@@ -247,7 +264,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
       <div class="seg" role="group" aria-labelledby="l-tom"><button type="button" data-k="tom" data-v="acolhedor">Acolhedor</button><button type="button" data-k="tom" data-v="direto">Direto</button><button type="button" data-k="tom" data-v="leve">Leve</button></div>
 
       <label class="check"><input type="checkbox" id="cfo"><span>Incluir no prompt um lembrete das regras de publicidade do CFO</span></label>
-      <p class="hint">Seus dados e a logomarca ficam salvos só neste aparelho.<button type="button" class="link" data-act="limpar">Apagar tudo</button></p>
+      <p class="hint">Seus dados e a logomarca ficam salvos só neste aparelho.<button type="button" class="link" data-act="preset">Preencher com o Instituto S.A.</button><button type="button" class="link" data-act="limpar">Apagar tudo</button></p>
     </section>
 
     <section class="step" id="passo4" aria-labelledby="t4">
@@ -315,39 +332,50 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
       p: ['De quanto em quanto tempo ir ao dentista, e por quê', 'Gengiva sangrando ao escovar: o que pode ser', 'Sensibilidade nos dentes: causas mais comuns', 'Como escovar e usar o fio dental do jeito certo', 'Mau hálito: causas e quando procurar ajuda', 'Cárie silenciosa: por que só dói quando já avançou', 'Escova elétrica ou manual: o que importa de verdade', 'Bruxismo: sinais de que você range os dentes à noite'],
       c: ['Comunicação que aumenta a adesão ao plano de tratamento', 'Prontuário e termo de consentimento: o que não pode faltar', 'Quando e como encaminhar ao especialista', 'Biossegurança no dia a dia do consultório'] },
     { id: 'clinica', s: 'Clínica odontológica', n: 'Clínica odontológica',
+      pr: ['Primeira consulta: o que acontece', 'Check-up odontológico completo', 'Limpeza e profilaxia', 'Clareamento dental', 'Planejamento digital do sorriso', 'Atendimento para a família toda'],
       p: ['Como funciona a primeira consulta na clínica', 'Conheça a equipe e as especialidades da clínica', 'Biossegurança: como esterilizamos os instrumentos', 'Tratamento integrado: quando várias especialidades trabalham juntas', 'Urgência odontológica: o que fazer até chegar à clínica', 'Check-up odontológico: o que é avaliado', 'Cuidado odontológico para a família toda, do bebê ao idoso', 'Bastidores: como preparamos o consultório para cada paciente'],
       c: ['Gestão de agenda: como reduzir faltas', 'Fluxo de encaminhamento entre as especialidades da equipe', 'Padronização de protocolos clínicos na equipe', 'Treinamento da equipe em biossegurança'] },
     { id: 'ortodontia', s: 'Ortodontia', n: 'Ortodontia',
+      pr: ['Alinhadores invisíveis', 'Aparelho autoligado', 'Aparelho fixo estético', 'Ortodontia com mini-implantes', 'Ortodontia para adultos', 'Contenção depois do tratamento'],
       p: ['Idade ideal para a primeira avaliação ortodôntica', 'Alinhadores ou aparelho fixo: como se decide', 'Adulto pode usar aparelho? Mitos e verdades', 'Contenção: por que ela faz parte do tratamento', 'Higiene com aparelho: escova, fio e cuidados', 'Mordida cruzada e mordida aberta: sinais de alerta', 'Desconforto nos primeiros dias de aparelho', 'Dentes tortos: o que muda além da estética'],
       c: ['Mini-implantes: indicações e escolha do local de inserção', 'Previsibilidade dos movimentos com alinhadores', 'Ancoragem esquelética na distalização de molares', 'Estabilidade e contenção: o que diz a literatura'] },
     { id: 'implantodontia', s: 'Implantodontia', n: 'Implantodontia',
+      pr: ['Implante unitário', 'Protocolo sobre implantes', 'Planejamento guiado por tomografia', 'Enxerto ósseo e levantamento de seio', 'Implante com carga imediata', 'Manutenção do implante'],
       p: ['Como funciona o implante dentário, passo a passo', 'Quem pode fazer implante: avaliação e exames', 'Perdi um dente: por que não deixar o espaço vazio', 'Prótese sobre implante: fixa ou protocolo', 'Cuidados nos primeiros dias após a cirurgia', 'Implante precisa de manutenção? Como cuidar', 'Enxerto ósseo: quando é necessário', 'Diabetes, cigarro e implantes: o que saber'],
       c: ['Planejamento reverso guiado por tomografia', 'Carga imediata: critérios de indicação', 'Peri-implantite: diagnóstico precoce e manejo', 'Manejo de tecidos moles ao redor de implantes'] },
     { id: 'dentistica', s: 'Dentística', n: 'Dentística',
+      pr: ['Lentes de contato dental', 'Facetas de porcelana', 'Facetas de resina', 'Clareamento de consultório', 'Restauração estética', 'Recontorno estético do sorriso'],
       p: ['Clareamento caseiro ou de consultório: diferenças', 'Faceta de resina ou de cerâmica: o que considerar', 'Restauração antiga: quando é hora de trocar', 'Manchas nos dentes: de onde vêm e o que fazer', 'Sensibilidade depois do clareamento: o que esperar', 'Dentes desgastados: causas e caminhos de tratamento', 'Lentes de contato dental: perguntas antes de decidir', 'Hábitos que mancham os dentes e como reduzir'],
       c: ['Protocolos adesivos atuais: o que mudou', 'Seleção de cor: técnicas para acertar de primeira', 'Lesões cervicais não cariosas: diagnóstico e conduta', 'Resina composta ou cerâmica: critérios de indicação'] },
     { id: 'endodontia', s: 'Endodontia', n: 'Endodontia',
+      pr: ['Tratamento de canal com microscópio', 'Retratamento de canal', 'Urgência endodôntica', 'Canal em dente de criança', 'Cirurgia parendodôntica', 'Dente escurecido: clareamento interno'],
       p: ['Tratamento de canal dói? O que acontece de verdade', 'Sinais de que o dente pode precisar de canal', 'Dente escurecido depois de uma pancada: por quê', 'Canal em uma ou mais sessões: do que depende', 'Depois do canal: por que o dente precisa de restauração', 'Abscesso dentário: quando é urgência', 'Microscópio na endodontia: para que serve', 'Salvar o dente ou extrair: como se decide'],
       c: ['Instrumentação reciprocante ou rotatória', 'Diagnóstico pulpar e periapical: testes e armadilhas', 'Retratamento endodôntico: indicação e prognóstico', 'Tomografia na endodontia: quando indicar'] },
     { id: 'periodontia', s: 'Periodontia', n: 'Periodontia',
+      pr: ['Tratamento da gengivite', 'Raspagem e tratamento da periodontite', 'Enxerto gengival', 'Cirurgia de sorriso gengival', 'Aumento de coroa clínica', 'Manutenção periodontal'],
       p: ['Gengiva sangrando não é normal: entenda', 'Gengivite e periodontite: qual a diferença', 'Dente mole em adulto: possíveis causas', 'Raspagem: o que é e por que fazer', 'Retração gengival: causas e cuidados', 'Gengiva e diabetes: a relação', 'Cigarro e saúde da gengiva', 'Sorriso gengival: caminhos de tratamento'],
       c: ['Classificação periodontal de 2017 no dia a dia', 'Terapia periodontal de suporte: intervalos e adesão', 'Enxerto de tecido conjuntivo: indicações', 'Periodontite e doenças sistêmicas: evidências atuais'] },
     { id: 'odontopediatria', s: 'Odontopediatria', n: 'Odontopediatria',
+      pr: ['Primeira consulta do bebê', 'Aplicação de flúor e selantes', 'Restauração em dente de leite', 'Condicionamento da criança', 'Manutenção de espaço', 'Cuidados depois de um trauma dental'],
       p: ['Primeira consulta do bebê: quando levar', 'Como escovar os dentes da criança em cada idade', 'Chupeta e dedo: quando e como tirar o hábito', 'Cárie na primeira infância: como prevenir', 'Creme dental com flúor para criança: quanto usar', 'Dente de leite precisa de tratamento? Precisa', 'Pancada no dente da criança: o que fazer na hora', 'Medo de dentista: como preparar a criança'],
       c: ['Manejo do comportamento infantil: técnicas', 'Selantes e verniz fluoretado: evidências atuais', 'Hipomineralização molar-incisivo (HMI): conduta', 'Mínima intervenção em dentes decíduos'] },
     { id: 'protese', s: 'Prótese dentária', n: 'Prótese Dentária',
+      pr: ['Coroa de porcelana', 'Prótese fixa sobre dentes', 'Prótese total e overdenture', 'Prótese sobre implantes', 'Prótese parcial removível', 'Reabilitação oral completa'],
       p: ['Prótese fixa, removível ou total: diferenças', 'Dentadura nova: como se adaptar nas primeiras semanas', 'Coroa de cerâmica: quando é indicada', 'Como limpar e guardar a prótese removível', 'Sinais de que a prótese precisa ser trocada', 'Ponte fixa ou implante: o que considerar', 'Prótese nova e alimentação: dicas para os primeiros dias', 'Quanto tempo dura uma prótese e o que influencia'],
       c: ['Fluxo digital com escaneamento intraoral', 'Seleção de materiais cerâmicos', 'Oclusão em prótese sobre implante', 'Moldagem convencional ou digital: quando usar cada uma'] },
     { id: 'hof', s: 'Harmonização orofacial', n: 'Harmonização Orofacial',
+      pr: ['Toxina botulínica', 'Preenchimento labial', 'Preenchimento de mento e mandíbula', 'Bioestimuladores de colágeno', 'Fios de PDO', 'Planejamento da harmonização facial'],
       p: ['Harmonização orofacial: o que é e o que não é', 'Toxina botulínica no bruxismo: como funciona', 'Preenchimento labial: expectativas realistas', 'Sorriso gengival: quando a toxina pode ajudar', 'Naturalidade: por que menos costuma ser mais', 'Cuidados antes do procedimento e na recuperação', 'Como verificar se o profissional é habilitado', 'Riscos e contraindicações: o que perguntar na consulta'],
       c: ['Anatomia de risco na face: zonas de atenção', 'Intercorrências com preenchedores: protocolo de manejo', 'Avaliação facial e planejamento ético', 'Limites da atuação odontológica no cenário atual'] },
     { id: 'cirurgia', s: 'Cirurgia bucomaxilofacial', n: 'Cirurgia e Traumatologia Bucomaxilofaciais',
+      pr: ['Extração de siso', 'Frenectomia', 'Extração indicada para ortodontia', 'Exposição de dente incluso', 'Remoção de cistos', 'Cirurgia ortognática'],
       p: ['Siso: quando é preciso extrair', 'Como se preparar para uma cirurgia na boca', 'Cuidados nos primeiros dias após a extração', 'Inchaço e dor depois da cirurgia: o que é esperado', 'Cirurgia ortognática: para quem é indicada', 'Fratura no rosto: atendimento e recuperação', 'Dente incluso: o que significa', 'O que comer depois de uma cirurgia na boca'],
       c: ['Terceiros molares: avaliação de risco antes da exodontia', 'Controle da dor pós-operatória: protocolos', 'Planejamento virtual em cirurgia ortognática', 'Pacientes anticoagulados em cirurgia oral'] },
     { id: 'dtm', s: 'DTM e dor orofacial', n: 'Disfunção Temporomandibular e Dor Orofacial',
       p: ['Estalo na mandíbula: quando se preocupar', 'Dor de cabeça pode ter relação com a mandíbula?', 'Placa para bruxismo: para que serve', 'Estresse e dor na face: a relação', 'Boca travada: o que fazer', 'Hábitos do dia a dia que sobrecarregam a mandíbula', 'DTM tem tratamento? Como funciona', 'Dor ao mastigar: possíveis causas'],
       c: ['DC/TMD: como aplicar o diagnóstico no consultório', 'Bruxismo do sono e em vigília: condutas', 'Placas oclusais: indicações baseadas em evidência', 'Dor orofacial crônica: quando trabalhar em equipe'] },
     { id: 'ofm', s: 'Ortopedia funcional dos maxilares', n: 'Ortopedia Funcional dos Maxilares',
+      pr: ['Ortopedia facial em crianças', 'Expansão dos maxilares', 'Tratamento da mordida cruzada', 'Máscara facial e protração', 'Correção do padrão de crescimento', 'Ortopedia e ortodontia: como se combinam'],
       p: ['Respiração pela boca e o desenvolvimento do rosto', 'Aparelho ortopédico: em que idade começar', 'Mastigação e desenvolvimento dos maxilares', 'Ronco e respiração bucal na infância: sinais de alerta', 'Posição da língua e posição dos dentes', 'Ortopedia funcional e ortodontia: diferenças'],
       c: ['Janela de crescimento: o momento de intervir', 'Aparelhos funcionais: indicações e limites', 'Trabalho integrado com fonoaudiologia e otorrino'] },
     { id: 'estomatologia', s: 'Estomatologia', n: 'Estomatologia',
@@ -391,7 +419,11 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
       c: ['Ambientes exigidos pela Resolução CFO-286/2026', 'Segurança do paciente em procedimentos estéticos', 'Cenário regulatório e limites de atuação'] }
   ];
 
-  var FMT = { foto: 1, arte: 1, reels: 1, legenda: 1 };
+  var FMT = { foto: 1, arte: 1, reels: 1, legenda: 1, stories: 1 };
+  var TIPOS = { educativo: 'educativo', procedimento: 'procedimento', caso: 'caso clínico', bastidor: 'bastidor', convite: 'convite' };
+  var BAS = ['Um dia na clínica', 'Conheça a equipe', 'Como preparamos a sala para cada paciente', 'A tecnologia que usamos no dia a dia', 'Esterilização: o caminho do instrumental', 'O ambiente da clínica, por dentro'];
+  var CONV = ['Como agendar a primeira consulta', 'Horários de atendimento', 'Como chegar à clínica', 'Atendimento para a família toda', 'Agenda da semana com horários abertos'];
+  var SA = { nome: 'Dr. Augusto Garcia', cro: 'CRO-PB 2718', titulo: 'Especialista em Ortodontia e Ortopedia Facial', clinica: 'Instituto S.A.', cid: 'João Pessoa – PB', whats: '(83) 99811-3136', insta: '@instituto.s.a', end: 'Av. Epitácio Pessoa, 1250, sala 201, Empresarial Concorde, Torre' };
   var TOM = {
     acolhedor: 'acolhedor e próximo, como numa conversa no consultório',
     direto: 'direto e objetivo, sem rodeios',
@@ -415,7 +447,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
   var MAXF = 12;
   var KEY = 'agPromptsOdonto.v1';
   var KEYLOGO = 'agPromptsOdonto.logo.v1';
-  var S = { esp: 'clinico', fmt: 'legenda', arte: 'carrossel', dur: '30', tam: 'completa', pub: 'pacientes', ti: 0, livre: '', nome: '', cro: '', titulo: '', clinica: '', cid: '', rt: '', tom: 'acolhedor', cfo: false, aberto: true };
+  var S = { esp: 'ortodontia', fmt: 'arte', arte: 'carrossel', dur: '30', tam: 'completa', pub: 'pacientes', tipo: 'procedimento', voz: 'clinica', ti: 0, livre: '', caso: '', nome: SA.nome, cro: SA.cro, titulo: SA.titulo, clinica: SA.clinica, cid: SA.cid, whats: SA.whats, insta: SA.insta, end: SA.end, rt: '', tom: 'acolhedor', cfo: false, aberto: true };
   var logo = '';
   var fotos = [];
   var seq = 0;
@@ -447,7 +479,16 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     return null;
   }
   function esp() { return byId(S.esp) || ESP[0]; }
-  function temas() { return S.pub === 'colegas' ? esp().c : esp().p; }
+  function tipoAtual() { return S.pub === 'colegas' ? 'educativo' : S.tipo; }
+  function clinVoz() { return S.pub === 'pacientes' && S.voz === 'clinica'; }
+  function temas() {
+    var t = tipoAtual();
+    if (S.pub === 'colegas') { return esp().c; }
+    if (t === 'procedimento' || t === 'caso') { return esp().pr || esp().p; }
+    if (t === 'bastidor') { return BAS; }
+    if (t === 'convite') { return CONV; }
+    return esp().p;
+  }
   function temaAtual() { return tr(S.livre) || temas()[S.ti] || temas()[0]; }
   function fem() { return /^\s*dra\b/i.test(S.nome); }
   function prof() { return fem() ? 'cirurgiã-dentista' : 'cirurgião-dentista'; }
@@ -480,6 +521,8 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     if (!FMT[S.fmt]) { S.fmt = 'legenda'; }
     if (!TOM[S.tom]) { S.tom = 'acolhedor'; }
     if (S.pub !== 'colegas') { S.pub = 'pacientes'; }
+    if (!TIPOS[S.tipo]) { S.tipo = 'educativo'; }
+    if (S.voz !== 'eu') { S.voz = 'clinica'; }
     if (S.arte !== 'post') { S.arte = 'carrossel'; }
     if (S.dur !== '60') { S.dur = '30'; }
     if (S.tam !== 'curta') { S.tam = 'completa'; }
@@ -496,22 +539,27 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
   }
 
   function quemSou(e, clin) {
-    var nome = tr(S.nome), cro = tr(S.cro), cid = tr(S.cid), cl = tr(S.clinica), ti = tr(S.titulo), rt = tr(S.rt), t;
+    var nome = tr(S.nome), cro = tr(S.cro), cid = tr(S.cid), cl = tr(S.clinica), ti = tr(S.titulo), rt = tr(S.rt);
+    var wa = tr(S.whats), ig = tr(S.insta), en = tr(S.end), t;
     if (clin) {
       t = 'Somos uma clínica odontológica' + (cid ? ' em ' + cid : '') + (cl ? ', chamada ' + cl : '') + '.';
-      if (nome) { t += ' Quem assina os posts é ' + nome + '.'; }
-      if (cro) { t += ' Registro no CRO: ' + cro + '.'; }
+      if (e.id !== 'clinica') { t += ' O conteúdo é da área de ' + e.n + '.'; }
+      if (nome) { t += ' Quem assina os posts é ' + nome + (cro ? ' (' + cro + ')' : '') + '.'; }
+      else if (cro) { t += ' Registro no CRO: ' + cro + '.'; }
       if (rt) { t += ' Responsável técnico: ' + rt + '.'; }
-      return ponto(t);
+    } else {
+      var quem;
+      if (ti) { quem = lcFirst(ti); }
+      else if (e.id === 'clinico' || e.id === 'clinica') { quem = prof(); }
+      else { quem = prof() + ' com atuação em ' + e.n.toLowerCase(); }
+      t = 'Sou ' + (nome ? nome + ', ' : '') + quem + (cid ? ', em ' + cid : '') + '.';
+      if (ti && e.id !== 'clinico' && e.id !== 'clinica') { t += ' O conteúdo é da área de ' + e.n + '.'; }
+      if (cl) { t += ' Atendo na clínica ' + cl + '.'; }
+      if (cro) { t += ' Meu registro: ' + cro + '.'; }
     }
-    var quem;
-    if (ti) { quem = lcFirst(ti); }
-    else if (e.id === 'clinico') { quem = prof(); }
-    else { quem = prof() + ' com atuação em ' + e.n.toLowerCase(); }
-    t = 'Sou ' + (nome ? nome + ', ' : '') + quem + (cid ? ', em ' + cid : '') + '.';
-    if (ti && e.id !== 'clinico') { t += ' O conteúdo é da área de ' + e.n + '.'; }
-    if (cl) { t += ' Atendo na clínica ' + cl + '.'; }
-    if (cro) { t += ' Meu registro: ' + cro + '.'; }
+    if (en) { t += ' Endereço: ' + en + '.'; }
+    if (wa) { t += ' WhatsApp para agendamento: ' + wa + '.'; }
+    if (ig) { t += ' Instagram: ' + ig + '.'; }
     return ponto(t);
   }
 
@@ -553,9 +601,31 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     return L;
   }
 
+  function enfoque(q, clin) {
+    var t = tipoAtual(), L = [], caso = tr(S.caso);
+    if (t === 'procedimento') {
+      L.push('- Tipo do post: divulgação de um procedimento ' + (clin ? 'da clínica' : 'que eu realizo') + ', sobre ' + q + '.');
+      L.push('- Estrutura: o que é, em uma frase simples; para quem é indicado; como é feito, em etapas curtas; o que a pessoa pode esperar durante e depois, deixando claro que varia de caso para caso; cuidados depois; convite para agendar uma avaliação.');
+      L.push('- Mostre o diferencial ' + (clin ? 'da clínica' : 'do meu trabalho') + ' sem comparar com outros: tecnologia, equipe, tempo dedicado a cada paciente.');
+    } else if (t === 'caso') {
+      L.push('- Tipo do post: caso clínico real, sobre ' + q + '.');
+      L.push('- Estrutura: queixa inicial do paciente, o que foi planejado, o que foi feito e quanto tempo levou, o resultado.');
+      L.push('- Use só os dados que eu passar' + (fotos.length ? ' e as fotos anexadas' : '') + '. Não invente idade, tempo de tratamento nem detalhes clínicos: se faltar informação, me pergunte antes de começar.');
+      if (caso) { L.push('- Dados do caso, informados por mim: ' + caso); }
+    } else if (t === 'bastidor') {
+      L.push('- Tipo do post: bastidor ' + (clin ? 'da clínica' : 'do meu dia a dia') + ', sobre ' + q + '.');
+      L.push('- Mostre rotina, equipe e ambiente de forma natural e humana, sem cara de propaganda.');
+    } else if (t === 'convite') {
+      L.push('- Tipo do post: convite para agendar, sobre ' + q + '.');
+      L.push('- Seja claro e prático: como agendar, horários e endereço. Um convite simples, sem pressão.');
+    }
+    return L;
+  }
+
   function tarefa(e, tema, pac, clin, cid) {
     var T = [], q = '"' + tema + '"', temF = fotos.length > 0, temAss = !!assinatura(e, clin);
-    var cta = pac ? 'salvar, compartilhar ou agendar uma avaliação' + (cid ? ' em ' + cid : '') : 'salvar, enviar para um colega ou comentar';
+    var wa = tr(S.whats);
+    var cta = pac ? 'salvar, compartilhar ou agendar uma avaliação' + (wa ? ' pelo WhatsApp ' + wa : (cid ? ' em ' + cid : '')) : 'salvar, enviar para um colega ou comentar';
     if (S.fmt === 'foto') {
       T.push('Crie uma imagem para um post do Instagram sobre o tema ' + q + '.');
       T.push('- Formato vertical 4:5 (1080 × 1350 px).');
@@ -598,6 +668,14 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
       T.push('- Legenda curta (até 300 caracteres) com até 5 hashtags.');
       if (temF) { T.push('- Diga em quais cenas entram as fotos anexadas (pelo número).'); }
       T.push('Imagens de apoio possíveis: ' + (clin ? 'alguém da equipe falando para a câmera' : 'eu falando para a câmera') + ', o consultório, materiais, modelos e ilustrações' + (temF ? ', além das fotos anexadas.' : '.'));
+    } else if (S.fmt === 'stories') {
+      T.push('Crie uma sequência de Stories do Instagram sobre o tema ' + q + '.');
+      T.push('- 5 a 7 telas verticais 9:16 (1080 × 1920 px).');
+      T.push('- Tela 1: um gancho que faça a pessoa tocar para avançar. Última tela: chamada para ' + cta + '.');
+      T.push('- Para cada tela, entregue o texto (até 12 palavras), a imagem ou o vídeo sugerido e o recurso do Instagram (enquete, caixa de perguntas, quiz, contagem regressiva, link ou botão).');
+      T.push('- Inclua pelo menos uma tela com interação para as pessoas responderem.');
+      if (temF) { T.push('- Diga em quais telas entram as fotos anexadas (pelo número).'); }
+      T.push('Depois, sugira o melhor horário para postar e uma ideia de destaque para guardar a sequência.');
     } else {
       T.push('Escreva a legenda de um post do Instagram sobre o tema ' + q + '.');
       T.push('- Primeira linha: um gancho de até 12 palavras que faça a pessoa parar de rolar o feed.');
@@ -609,6 +687,8 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
       T.push('- Tamanho: ' + (S.tam === 'curta' ? 'até 300 caracteres.' : 'entre 800 e 1.200 caracteres.'));
       T.push('Entregue a legenda pronta para copiar, sem comentários antes dela.');
     }
+    var ex = enfoque(q, clin);
+    if (ex.length) { T = T.slice(0, 1).concat(ex, T.slice(1)); }
     return T;
   }
 
@@ -626,7 +706,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
   }
 
   function montarPrompt() {
-    var e = esp(), clin = e.id === 'clinica', pac = S.pub === 'pacientes';
+    var e = esp(), pac = S.pub === 'pacientes', clin = clinVoz();
     var cid = tr(S.cid);
     var L = [];
     L.push('Você é estrategista de conteúdo para Instagram na área da odontologia, com experiência em comunicação em saúde. Vou passar o contexto, a tarefa e as regras. Siga tudo.');
@@ -651,11 +731,13 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     L.push('- Português do Brasil, ' + (clin ? 'na voz da clínica (primeira pessoa do plural)' : 'em primeira pessoa, do jeito que eu falaria') + ', natural e humano.');
     L.push('- Evite clichês de texto de IA, como "no mundo de hoje", "mergulhe", "desvende", "jornada", "transforme seu sorriso", "cuidado de excelência" e "não é só X, é Y".');
     L.push('- No máximo 3 emojis no texto todo e no máximo 5 hashtags (limite atual do Instagram).');
+    if (tr(S.whats) || tr(S.end)) { L.push('- Use endereço e WhatsApp só no fechamento do post, nunca no começo.'); }
     L.push('- Se faltar alguma informação essencial, me pergunte antes de começar.');
     return L.join('\n');
   }
 
   function tituloFmt() {
+    if (S.fmt === 'stories') { return 'Stories · sequência de telas'; }
     if (S.fmt === 'foto') { return fotos.length ? 'Imagem montada com suas fotos' : 'Foto gerada por IA'; }
     if (S.fmt === 'arte') { return S.arte === 'post' ? 'Arte · post único' : 'Arte · carrossel de 7 slides'; }
     if (S.fmt === 'reels') { return 'Roteiro de Reels · até ' + S.dur + ' s'; }
@@ -688,6 +770,11 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     $('o-arte').hidden = S.fmt !== 'arte';
     $('o-reels').hidden = S.fmt !== 'reels';
     $('o-legenda').hidden = S.fmt !== 'legenda';
+    var pacs = S.pub === 'pacientes';
+    $('o-voz').hidden = !pacs;
+    $('o-tipo').hidden = !pacs;
+    $('f-caso').hidden = !(pacs && S.tipo === 'caso');
+    setSeg('voz', S.voz); setSeg('tipo', S.tipo);
     setSeg('arte', S.arte); setSeg('dur', S.dur); setSeg('tam', S.tam); setSeg('pub', S.pub); setSeg('tom', S.tom);
   }
 
@@ -697,11 +784,16 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
       html += '<button type="button" class="tema" data-ti="' + i + '" aria-pressed="' + (!livre && i === S.ti ? 'true' : 'false') + '"><i aria-hidden="true"></i><span>' + esc(list[i]) + '</span></button>';
     }
     $('temas').innerHTML = html;
-    $('l-temas').textContent = list.length + ' temas de ' + esp().s.toLowerCase() + ' para ' + (S.pub === 'colegas' ? 'colegas' : 'pacientes');
+    var tp = tipoAtual(), rot;
+    if (tp === 'procedimento' || tp === 'caso') { rot = list.length + ' procedimentos de ' + esp().s.toLowerCase(); }
+    else if (tp === 'bastidor') { rot = list.length + ' ideias de bastidor'; }
+    else if (tp === 'convite') { rot = list.length + ' ideias de convite'; }
+    else { rot = list.length + ' temas de ' + esp().s.toLowerCase() + ' para ' + (S.pub === 'colegas' ? 'colegas' : 'pacientes'); }
+    $('l-temas').textContent = rot;
   }
 
   function renderPerfil() {
-    var clin = esp().id === 'clinica';
+    var clin = clinVoz();
     $('f-rt').hidden = !clin;
     $('cfo').checked = !!S.cfo;
   }
@@ -741,7 +833,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
   }
 
   function renderRx() {
-    var e = esp(), clin = e.id === 'clinica';
+    var e = esp(), clin = clinVoz();
     var nome = tr(S.nome), cro = tr(S.cro), cid = tr(S.cid), cl = tr(S.clinica), ti = tr(S.titulo);
     var grande = clin ? (cl || nome) : (nome || cl);
     var outro = clin ? (cl && nome ? nome : '') : (nome && cl ? cl : '');
@@ -756,7 +848,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     if (cid) { sub.push(cid); }
     $('rx-cid').textContent = sub.length ? sub.join(' · ') : (grande ? '' : 'Todos os dados são opcionais (passo 3)');
     $('rx-fmt').textContent = tituloFmt();
-    $('rx-pub').textContent = 'Para ' + (S.pub === 'colegas' ? 'colegas dentistas' : 'pacientes') + ' · tom ' + S.tom;
+    $('rx-pub').textContent = 'Para ' + (S.pub === 'colegas' ? 'colegas dentistas' : 'pacientes') + (tipoAtual() !== 'educativo' ? ' · ' + TIPOS[tipoAtual()] : '') + ' · tom ' + S.tom;
     $('rx-tema').textContent = temaAtual();
     var nf = fotos.length, partes = [];
     if (nf) { partes.push(nf + (nf === 1 ? ' foto' : ' fotos')); }
@@ -980,7 +1072,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     if (b.hasAttribute('data-k')) {
       var k = b.getAttribute('data-k');
       S[k] = b.getAttribute('data-v');
-      if (k === 'pub') { S.ti = 0; }
+      if (k === 'pub' || k === 'tipo') { S.ti = 0; S.livre = ''; $('livre').value = ''; }
       render();
       return;
     }
@@ -1010,9 +1102,15 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
       fotos = nova;
       renderFotos(); renderRx();
     }
+    else if (a === 'preset') {
+      S.nome = SA.nome; S.cro = SA.cro; S.titulo = SA.titulo; S.clinica = SA.clinica; S.cid = SA.cid; S.whats = SA.whats; S.insta = SA.insta; S.end = SA.end;
+      campos();
+      render();
+      toast('Dados do Instituto S.A. preenchidos.');
+    }
     else if (a === 'limpar') {
-      S.nome = ''; S.cro = ''; S.titulo = ''; S.clinica = ''; S.cid = ''; S.rt = ''; S.cfo = false;
-      $('nome').value = ''; $('cro').value = ''; $('titulo').value = ''; $('clinica').value = ''; $('cid').value = ''; $('rt').value = '';
+      S.nome = ''; S.cro = ''; S.titulo = ''; S.clinica = ''; S.cid = ''; S.whats = ''; S.insta = ''; S.end = ''; S.rt = ''; S.caso = ''; S.cfo = false;
+      campos();
       logo = ''; saveLogo();
       fotos = [];
       renderFotos();
@@ -1020,6 +1118,11 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
       toast('Dados, logomarca e fotos apagados.');
     }
   });
+
+  function campos() {
+    var ids = ['nome', 'cro', 'titulo', 'clinica', 'cid', 'whats', 'insta', 'end', 'rt', 'caso'];
+    for (var i = 0; i < ids.length; i++) { $(ids[i]).value = S[ids[i]] || ''; }
+  }
 
   function ligar(id, chave) {
     var el = $(id);
@@ -1038,6 +1141,10 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
   ligar('clinica', 'clinica');
   ligar('cid', 'cid');
   ligar('rt', 'rt');
+  ligar('whats', 'whats');
+  ligar('insta', 'insta');
+  ligar('end', 'end');
+  ligar('caso', 'caso');
   $('livre').value = S.livre;
   $('livre').addEventListener('input', function () { S.livre = this.value; renderTemas(); renderRx(); save(); });
   $('busca').addEventListener('input', renderEsp);
