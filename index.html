@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AG Prompts Odonto</title>
+<meta name="claude:search" content="Ferramenta pessoal que monta prompts para o Instagram de dentistas e clínicas odontológicas. Escolha a especialidade, o formato (foto, arte, roteiro de Reels ou legenda) e o tema; nome, CRO, clínica, logomarca e fotos são opcionais. Copie o prompt pronto para o ChatGPT, o Claude ou o Gemini.">
+<meta name="description" content="Prompts para o Instagram do dentista: escolha a especialidade, o formato e o tema e copie um prompt pronto, com seus dados, logomarca e fotos.">
+<meta property="og:title" content="Prompts para o Instagram do dentista">
+<meta property="og:description" content="26 áreas da odontologia, 270 temas e 4 formatos. O prompt sai pronto, com seus dados, logomarca e fotos.">
+<meta name="theme-color" content="#1f3fd8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool for dentists: calm, clinical, precise
+   IDEA a prescription pad: each prompt comes out as a "receita de conteúdo"
+   PICTURE the live receita card: letterhead with name and CRO, handwritten theme, the prompt
+   COLOUR paper white, ballpoint blue #1f3fd8 as the dominant field, gum pink #d42a5f for the one action
+   TYPE Manrope 800/700/600/400 + Caveat for the handwritten line
+   LAYOUT laptop: steps left, receita sticky right; phone: steps, receita, sticky copy bar */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#0c1633;--mut:#4b5677;--line:#dbe2f3;--soft:#f1f4ff;--blue:#1f3fd8;--bluet:#1c37c2;--band:#1f3fd8;--pink:#d42a5f;--paper:#ffffff;--rule:#e4e9f7;--ok:#0f7b4f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0f22;--ink:#e8ecff;--mut:#a6b0d6;--line:#29325c;--soft:#131a37;--blue:#3a55f0;--bluet:#9eaeff;--band:#192ca6;--paper:#0f1531;--rule:#1c2550;--ok:#4cd39a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0f22;--ink:#e8ecff;--mut:#a6b0d6;--line:#29325c;--soft:#131a37;--blue:#3a55f0;--bluet:#9eaeff;--band:#192ca6;--paper:#0f1531;--rule:#1c2550;--ok:#4cd39a}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--bluet);outline-offset:2px}
+p{margin:0}
+svg{flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--band);color:#fff;padding:16px max(5vw,16px) 30px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;max-width:1240px;margin:0 auto 26px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.logo svg{width:24px;height:24px}
+.nav a{color:#fff;font-weight:600;font-size:14px;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.hero{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+.sub{font-size:17px;max-width:36em;color:#e4e9ff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-self:end}
+.stat{border-top:1px solid rgba(255,255,255,.35);padding-top:10px}
+.stat b{display:block;font-size:clamp(34px,5vw,52px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.stat span{display:block;font-size:14px;line-height:1.3;color:#dde3ff;margin-top:6px}
+@media (min-width:900px){.hero{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px}}
+
+.wrap{max-width:1240px;margin:0 auto;padding:30px max(5vw,16px) 44px;display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+@media (min-width:960px){.wrap{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:44px;align-items:start}.side{position:sticky;top:16px}}
+.step{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.sh{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.015em}
+.num{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:inline-grid;place-items:center;font-size:16px;font-weight:800;flex:none}
+.lab{display:block;font-size:14px;font-weight:700;margin:20px 0 8px}
+.link{color:var(--bluet);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 2px;font-size:15px}
+.hint{font-size:14px;color:var(--mut);margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.hint .link{font-size:14px}
+
+.search{position:relative;display:block}
+.search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--mut);pointer-events:none}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 14px 12px 44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);-webkit-appearance:none;appearance:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chip{min-height:54px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-align:left;font-size:15px;line-height:1.25;font-weight:600;background:var(--bg);display:flex;align-items:center}
+.chip:hover{border-color:var(--bluet)}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.vazio{grid-column:1/-1;color:var(--mut);font-size:15px;padding:8px 2px}
+.picked{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.picked span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.picked b{display:block;font-size:19px;line-height:1.25}
+
+.fmts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:600px){.fmts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fmt{display:grid;gap:6px;align-content:start;text-align:left;min-height:116px;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.fmt svg{width:28px;height:28px;color:var(--bluet)}
+.fmt b{font-size:16px;line-height:1.2}
+.fmt small{font-size:13px;line-height:1.35;color:var(--mut)}
+.fmt:hover{border-color:var(--bluet)}
+.fmt[aria-pressed=true]{border:2px solid var(--blue);padding:13px 11px;background:var(--soft)}
+.opts{margin-top:12px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--soft);max-width:100%}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:700;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4;cursor:pointer;padding:10px 0;min-height:44px}
+.check input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--blue)}
+
+.temas{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tema{display:flex;gap:12px;align-items:flex-start;text-align:left;min-height:48px;padding:12px 14px;font-size:15.5px;line-height:1.4;border-top:1px solid var(--line);background:var(--bg)}
+.tema:first-child{border-top:0}
+.tema i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-top:1px;background:var(--bg)}
+.tema:hover{background:var(--soft)}
+.tema[aria-pressed=true]{background:var(--soft);color:var(--bluet);font-weight:700}
+.tema[aria-pressed=true] i{border-color:var(--blue);box-shadow:inset 0 0 0 4px var(--bg);background:var(--blue)}
+
+.fields{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px}
+@media (min-width:600px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.f label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}
+.f input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);-webkit-appearance:none;appearance:none}
+.f input::placeholder,.search input::placeholder{color:var(--mut);opacity:.8}
+.f input:focus,.search input:focus{border-color:var(--bluet)}
+
+.rx{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(12,22,51,.06),0 12px 32px rgba(12,22,51,.09)}
+.rx-top{background:var(--blue);color:#fff;padding:18px 20px 16px}
+.rx-nome{font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.rx-nome.sem{opacity:.72}
+.rx-meta{font-size:14px;line-height:1.4;margin-top:4px;color:#e6eaff}
+.rx-cid{font-size:14px;line-height:1.4;color:#e6eaff}
+.rx-body{padding:18px 20px 20px}
+.rx-k{font-size:13px;font-weight:700;color:var(--mut)}
+.rx-fmt{font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin-top:2px}
+.rx-pub{font-size:14px;color:var(--mut);margin-top:2px}
+.hand{font-family:Caveat,"Bradley Hand","Segoe Print",cursive;font-weight:600;font-size:29px;line-height:1.12;color:var(--bluet);margin:14px 0 14px;overflow-wrap:anywhere}
+.uso{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;padding:10px 12px;border-radius:12px;background:var(--soft);margin-bottom:14px}
+.uso svg{width:20px;height:20px;color:var(--bluet);margin-top:1px}
+.ptxt{margin:0;max-height:182px;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/26px Manrope,system-ui,sans-serif;color:var(--ink);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,var(--rule) 25px,var(--rule) 26px);-webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent);mask-image:linear-gradient(to bottom,#000 50%,transparent)}
+.ptxt.full{max-height:58vh;overflow:auto;-webkit-overflow-scrolling:touch;-webkit-mask-image:none;mask-image:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:12px;border-radius:14px;background:var(--pink);color:#fff;font-size:17px;font-weight:800}
+.btn svg{width:22px;height:22px}
+.btn:active{transform:translateY(1px)}
+.ias{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 16px;margin-top:8px;font-size:14px;color:var(--mut)}
+.ias a{color:var(--bluet);font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
+.pwrap{position:relative}
+.stamp{position:absolute;top:14px;right:6px;padding:4px 12px;border:3px solid var(--pink);border-radius:8px;color:var(--pink);background:var(--paper);font-size:19px;font-weight:800;opacity:0;transform:rotate(-9deg) scale(1.5);pointer-events:none}
+.stamp.on{opacity:1;transform:rotate(-9deg) scale(1);animation:carimbo .45s ease-out}
+@keyframes carimbo{0%{opacity:0;transform:rotate(-9deg) scale(1.6)}65%{opacity:1;transform:rotate(-9deg) scale(.94)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+
+footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.foot{max-width:1240px;margin:0 auto}
+@media (min-width:960px){footer{padding-bottom:32px}}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.bar-info{flex:1;text-align:left;min-height:48px;line-height:1.25}
+.bar-info b{display:block;font-size:15px}
+.bar-info span{display:block;font-size:13px;color:var(--mut)}
+.bar .btn{width:auto;flex:none;margin:0;min-height:48px;padding:0 18px;font-size:16px}
+@media (min-width:960px){.bar{display:none}}
+.toast{position:fixed;left:50%;bottom:88px;z-index:40;max-width:min(92vw,440px);padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;line-height:1.4;text-align:center;opacity:0;transform:translate(-50%,12px);transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:960px){.toast{bottom:28px}}
+.opt{font-size:14px;font-weight:600;color:var(--mut);letter-spacing:0}
+.help{font-size:14.5px;color:var(--mut);margin:-6px 0 4px}
+.cap{font-size:13.5px;line-height:1.5;color:var(--mut);margin-top:12px}
+.logobox{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logoprev{width:76px;height:76px;border:1px dashed var(--line);border-radius:14px;background:var(--soft);display:grid;place-items:center;overflow:hidden;color:var(--mut)}
+.logoprev img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.logoact{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border:1.5px solid var(--blue);border-radius:12px;color:var(--bluet);font-weight:800;font-size:15px;background:var(--bg)}
+.btn2:active{transform:translateY(1px)}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0}
+.role{min-height:48px;padding:8px 12px;border:1.5px dashed var(--bluet);border-radius:12px;font-size:15px;font-weight:700;color:var(--bluet);display:flex;align-items:center;text-align:left;background:var(--bg)}
+.role:hover{background:var(--soft)}
+.fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+@media (min-width:600px){.fotos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.foto{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--soft)}
+.fmeta{padding:8px 10px 4px;display:grid;gap:2px}
+.fmeta select{width:100%;font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fmeta .link{min-height:40px;text-align:left;padding:0}
+.rx-logo{position:absolute;top:16px;right:18px;width:56px;height:56px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;padding:5px}
+.rx-logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.rx-top{position:relative}
+.rx-top.com{padding-right:90px}
+.anx{font-size:14px;color:var(--mut);margin-top:10px;text-align:center}
+.btn.alt{background:var(--blue)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="nav">
+    <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 3.6c-2.6 0-4.1 2-4.1 4.6 0 2.2 1 3.6 1.6 5.5.6 2 .9 6.7 2.7 6.7 1.6 0 1.7-4.6 4.2-4.6s2.6 4.6 4.2 4.6c1.8 0 2.1-4.7 2.7-6.7.6-1.9 1.6-3.3 1.6-5.5 0-2.6-1.5-4.6-4.1-4.6-1.9 0-2.9 1-4.4 1s-2.5-1-4.4-1z"/></svg>AG Studio</span>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>Prompts para o Instagram do dentista</h1>
+      <p class="sub">Escolha a especialidade, o formato e o tema. O prompt sai pronto, com seus dados, sua logomarca e suas fotos, para colar no ChatGPT, no Claude ou no Gemini.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="n-areas">26</b><span>áreas da odontologia</span></div>
+      <div class="stat"><b id="n-temas">270</b><span>temas prontos</span></div>
+      <div class="stat"><b>4</b><span>formatos</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="steps">
+
+    <section class="step" id="passo1" aria-labelledby="t1">
+      <h2 class="sh" id="t1"><span class="num" aria-hidden="true">1</span>Sua especialidade</h2>
+      <div id="pickbox">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span class="vh">Buscar especialidade</span><input id="busca" type="search" placeholder="Buscar pelo nome" autocomplete="off"></label>
+        <div class="grid" id="grid"></div>
+      </div>
+      <div class="picked" id="picked" hidden>
+        <div><span>Especialidade escolhida</span><b id="pickname">Clínico geral</b></div>
+        <button type="button" class="link" data-act="trocar">Trocar</button>
+      </div>
+    </section>
+
+    <section class="step" id="passo2" aria-labelledby="t2">
+      <h2 class="sh" id="t2"><span class="num" aria-hidden="true">2</span>O que você quer criar</h2>
+      <div class="fmts" role="group" aria-label="Formato">
+        <button type="button" class="fmt" data-fmt="foto" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5h3.2l1.8-3h7l1.8 3h3.2v11h-17z"/><circle cx="12" cy="13.5" r="3.6"/></svg><b>Foto</b><small>Imagem criada por IA ou montada com suas fotos</small></button>
+        <button type="button" class="fmt" data-fmt="arte" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3.5" width="12.5" height="15" rx="2"/><path d="M4.5 6.5v12a2 2 0 0 0 2 2h9.5"/></svg><b>Arte</b><small>Carrossel ou post único</small></button>
+        <button type="button" class="fmt" data-fmt="reels" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M10 8.5v7l6-3.5z"/></svg><b>Reels</b><small>Roteiro com gancho e falas</small></button>
+        <button type="button" class="fmt" data-fmt="legenda" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 6.5h14M5 10.5h14M5 14.5h9M5 18.5h6"/></svg><b>Legenda</b><small>Texto pronto com hashtags</small></button>
+      </div>
+      <div class="opts" id="o-arte" hidden><div class="seg" role="group" aria-label="Tipo de arte"><button type="button" data-k="arte" data-v="carrossel">Carrossel</button><button type="button" data-k="arte" data-v="post">Post único</button></div></div>
+      <div class="opts" id="o-reels" hidden><div class="seg" role="group" aria-label="Duração do Reels"><button type="button" data-k="dur" data-v="30">Até 30 s</button><button type="button" data-k="dur" data-v="60">Até 60 s</button></div></div>
+      <div class="opts" id="o-legenda" hidden><div class="seg" role="group" aria-label="Tamanho da legenda"><button type="button" data-k="tam" data-v="curta">Curta</button><button type="button" data-k="tam" data-v="completa">Completa</button></div></div>
+
+      <span class="lab" id="l-pub">Para quem</span>
+      <div class="seg" role="group" aria-labelledby="l-pub"><button type="button" data-k="pub" data-v="pacientes">Pacientes</button><button type="button" data-k="pub" data-v="colegas">Colegas dentistas</button></div>
+
+      <span class="lab" id="l-temas">Tema</span>
+      <div class="temas" id="temas" role="group" aria-labelledby="l-temas"></div>
+      <div class="f"><label for="livre">Ou escreva o seu tema</label><input id="livre" type="text" maxlength="140" placeholder="Ex.: cuidados com o aparelho no Carnaval" autocomplete="off"></div>
+    </section>
+
+    <section class="step" id="passo3" aria-labelledby="t3">
+      <h2 class="sh" id="t3"><span class="num" aria-hidden="true">3</span>Seus dados <span class="opt">tudo opcional</span></h2>
+      <p class="help">O que ficar em branco não entra no prompt.</p>
+      <div class="fields">
+        <div class="f"><label for="nome">Seu nome, como assina</label><input id="nome" type="text" autocomplete="name" placeholder="Ex.: Dra. Ana Souza"></div>
+        <div class="f"><label for="cro">CRO</label><input id="cro" type="text" autocomplete="off" placeholder="Ex.: CRO-PB 1234"></div>
+        <div class="f"><label for="titulo">Título ou especialidade</label><input id="titulo" type="text" autocomplete="off" placeholder="Ex.: Ortodontista"></div>
+        <div class="f"><label for="clinica">Nome da clínica</label><input id="clinica" type="text" autocomplete="organization" placeholder="Ex.: Clínica Sorriso Vivo"></div>
+        <div class="f"><label for="cid">Cidade</label><input id="cid" type="text" autocomplete="address-level2" placeholder="Ex.: João Pessoa – PB"></div>
+        <div class="f" id="f-rt" hidden><label for="rt">Responsável técnico</label><input id="rt" type="text" autocomplete="off" placeholder="Ex.: Dr. João Lima, CRO-PB 5678"></div>
+      </div>
+
+      <span class="lab">Logomarca do dentista ou da clínica</span>
+      <div class="logobox">
+        <div class="logoprev" id="logoprev"></div>
+        <div class="logoact">
+          <button type="button" class="btn2" id="logobtn" data-act="logo">Escolher logomarca</button>
+          <button type="button" class="link" id="rmlogo" data-act="rmlogo" hidden>Remover</button>
+        </div>
+        <input type="file" id="logofile" class="vh" accept="image/*" tabindex="-1" aria-label="Arquivo da logomarca">
+      </div>
+
+      <span class="lab" id="l-tom">Tom de voz</span>
+      <div class="seg" role="group" aria-labelledby="l-tom"><button type="button" data-k="tom" data-v="acolhedor">Acolhedor</button><button type="button" data-k="tom" data-v="direto">Direto</button><button type="button" data-k="tom" data-v="leve">Leve</button></div>
+
+      <label class="check"><input type="checkbox" id="cfo"><span>Incluir no prompt um lembrete das regras de publicidade do CFO</span></label>
+      <p class="hint">Seus dados e a logomarca ficam salvos só neste aparelho.<button type="button" class="link" data-act="limpar">Apagar tudo</button></p>
+    </section>
+
+    <section class="step" id="passo4" aria-labelledby="t4">
+      <h2 class="sh" id="t4"><span class="num" aria-hidden="true">4</span>Fotos <span class="opt">opcional</span></h2>
+      <p class="help">Toque no tipo e escolha as fotos. O prompt cita cada uma, e você anexa as mesmas fotos na conversa com a IA.</p>
+      <div class="roles" role="group" aria-label="Adicionar fotos por tipo">
+        <button type="button" class="role" data-role="dentista">+ Dentista</button>
+        <button type="button" class="role" data-role="equipe">+ Equipe</button>
+        <button type="button" class="role" data-role="paciente">+ Paciente</button>
+        <button type="button" class="role" data-role="antes">+ Antes</button>
+        <button type="button" class="role" data-role="depois">+ Depois</button>
+        <button type="button" class="role" data-role="exame">+ Radiografia</button>
+        <button type="button" class="role" data-role="proced">+ Procedimento</button>
+        <button type="button" class="role" data-role="outra">+ Outra</button>
+      </div>
+      <input type="file" id="fotofile" class="vh" accept="image/*" multiple tabindex="-1" aria-label="Arquivos das fotos">
+      <div class="fotos" id="fotos"></div>
+      <p class="cap">O app não envia as fotos a ninguém e elas somem quando você fecha a página. No iPhone, segure o dedo sobre uma foto para copiar ou salvar.</p>
+    </section>
+
+  </div>
+
+  <aside class="side" id="receita" aria-label="Seu prompt">
+    <div class="rx">
+      <div class="rx-top" id="rx-top">
+        <div class="rx-logo" id="rx-logo" hidden></div>
+        <p class="rx-nome sem" id="rx-nome">Seu nome ou o da clínica</p>
+        <p class="rx-meta" id="rx-meta">Cirurgião-Dentista</p>
+        <p class="rx-cid" id="rx-cid">Todos os dados são opcionais (passo 3)</p>
+      </div>
+      <div class="rx-body">
+        <p class="rx-k">Receita de conteúdo</p>
+        <p class="rx-fmt" id="rx-fmt">Legenda completa</p>
+        <p class="rx-pub" id="rx-pub">Para pacientes · tom acolhedor</p>
+        <p class="hand" id="rx-tema">De quanto em quanto tempo ir ao dentista, e por quê</p>
+        <p class="uso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span><b>Modo de usar:</b> <span id="rx-uso">copie e cole no ChatGPT, no Claude ou no Gemini.</span></span></p>
+        <div class="pwrap"><pre class="ptxt" id="ptxt"></pre><span class="stamp" id="stamp" aria-hidden="true">Copiado</span></div>
+        <button type="button" class="link" id="ver" data-act="ver" aria-expanded="false" aria-controls="ptxt">Ver prompt completo</button>
+        <button type="button" class="btn" data-act="copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span class="cp-t">Copiar prompt</span></button>
+        <p class="anx" id="rx-anx" hidden></p>
+        <button type="button" class="btn alt" id="enviar" data-act="enviar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>Enviar prompt e fotos para um app</button>
+        <p class="ias">Depois, abra: <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></p>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="foot"><p><b>AG Studio</b> · Uso pessoal. Os prompts geram rascunhos: revise tudo antes de publicar.</p></div>
+</footer>
+
+<div class="bar">
+  <button type="button" class="bar-info" data-act="verrx"><b id="bar-t">Legenda completa</b><span id="bar-s">Clínico geral</span></button>
+  <button type="button" class="btn" data-act="copiar"><span class="cp-t">Copiar prompt</span></button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:16px">Ative o JavaScript para montar os prompts.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var ESP = [
+    { id: 'clinico', s: 'Clínico geral', n: 'Clínica Geral',
+      p: ['De quanto em quanto tempo ir ao dentista, e por quê', 'Gengiva sangrando ao escovar: o que pode ser', 'Sensibilidade nos dentes: causas mais comuns', 'Como escovar e usar o fio dental do jeito certo', 'Mau hálito: causas e quando procurar ajuda', 'Cárie silenciosa: por que só dói quando já avançou', 'Escova elétrica ou manual: o que importa de verdade', 'Bruxismo: sinais de que você range os dentes à noite'],
+      c: ['Comunicação que aumenta a adesão ao plano de tratamento', 'Prontuário e termo de consentimento: o que não pode faltar', 'Quando e como encaminhar ao especialista', 'Biossegurança no dia a dia do consultório'] },
+    { id: 'clinica', s: 'Clínica odontológica', n: 'Clínica odontológica',
+      p: ['Como funciona a primeira consulta na clínica', 'Conheça a equipe e as especialidades da clínica', 'Biossegurança: como esterilizamos os instrumentos', 'Tratamento integrado: quando várias especialidades trabalham juntas', 'Urgência odontológica: o que fazer até chegar à clínica', 'Check-up odontológico: o que é avaliado', 'Cuidado odontológico para a família toda, do bebê ao idoso', 'Bastidores: como preparamos o consultório para cada paciente'],
+      c: ['Gestão de agenda: como reduzir faltas', 'Fluxo de encaminhamento entre as especialidades da equipe', 'Padronização de protocolos clínicos na equipe', 'Treinamento da equipe em biossegurança'] },
+    { id: 'ortodontia', s: 'Ortodontia', n: 'Ortodontia',
+      p: ['Idade ideal para a primeira avaliação ortodôntica', 'Alinhadores ou aparelho fixo: como se decide', 'Adulto pode usar aparelho? Mitos e verdades', 'Contenção: por que ela faz parte do tratamento', 'Higiene com aparelho: escova, fio e cuidados', 'Mordida cruzada e mordida aberta: sinais de alerta', 'Desconforto nos primeiros dias de aparelho', 'Dentes tortos: o que muda além da estética'],
+      c: ['Mini-implantes: indicações e escolha do local de inserção', 'Previsibilidade dos movimentos com alinhadores', 'Ancoragem esquelética na distalização de molares', 'Estabilidade e contenção: o que diz a literatura'] },
+    { id: 'implantodontia', s: 'Implantodontia', n: 'Implantodontia',
+      p: ['Como funciona o implante dentário, passo a passo', 'Quem pode fazer implante: avaliação e exames', 'Perdi um dente: por que não deixar o espaço vazio', 'Prótese sobre implante: fixa ou protocolo', 'Cuidados nos primeiros dias após a cirurgia', 'Implante precisa de manutenção? Como cuidar', 'Enxerto ósseo: quando é necessário', 'Diabetes, cigarro e implantes: o que saber'],
+      c: ['Planejamento reverso guiado por tomografia', 'Carga imediata: critérios de indicação', 'Peri-implantite: diagnóstico precoce e manejo', 'Manejo de tecidos moles ao redor de implantes'] },
+    { id: 'dentistica', s: 'Dentística', n: 'Dentística',
+      p: ['Clareamento caseiro ou de consultório: diferenças', 'Faceta de resina ou de cerâmica: o que considerar', 'Restauração antiga: quando é hora de trocar', 'Manchas nos dentes: de onde vêm e o que fazer', 'Sensibilidade depois do clareamento: o que esperar', 'Dentes desgastados: causas e caminhos de tratamento', 'Lentes de contato dental: perguntas antes de decidir', 'Hábitos que mancham os dentes e como reduzir'],
+      c: ['Protocolos adesivos atuais: o que mudou', 'Seleção de cor: técnicas para acertar de primeira', 'Lesões cervicais não cariosas: diagnóstico e conduta', 'Resina composta ou cerâmica: critérios de indicação'] },
+    { id: 'endodontia', s: 'Endodontia', n: 'Endodontia',
+      p: ['Tratamento de canal dói? O que acontece de verdade', 'Sinais de que o dente pode precisar de canal', 'Dente escurecido depois de uma pancada: por quê', 'Canal em uma ou mais sessões: do que depende', 'Depois do canal: por que o dente precisa de restauração', 'Abscesso dentário: quando é urgência', 'Microscópio na endodontia: para que serve', 'Salvar o dente ou extrair: como se decide'],
+      c: ['Instrumentação reciprocante ou rotatória', 'Diagnóstico pulpar e periapical: testes e armadilhas', 'Retratamento endodôntico: indicação e prognóstico', 'Tomografia na endodontia: quando indicar'] },
+    { id: 'periodontia', s: 'Periodontia', n: 'Periodontia',
+      p: ['Gengiva sangrando não é normal: entenda', 'Gengivite e periodontite: qual a diferença', 'Dente mole em adulto: possíveis causas', 'Raspagem: o que é e por que fazer', 'Retração gengival: causas e cuidados', 'Gengiva e diabetes: a relação', 'Cigarro e saúde da gengiva', 'Sorriso gengival: caminhos de tratamento'],
+      c: ['Classificação periodontal de 2017 no dia a dia', 'Terapia periodontal de suporte: intervalos e adesão', 'Enxerto de tecido conjuntivo: indicações', 'Periodontite e doenças sistêmicas: evidências atuais'] },
+    { id: 'odontopediatria', s: 'Odontopediatria', n: 'Odontopediatria',
+      p: ['Primeira consulta do bebê: quando levar', 'Como escovar os dentes da criança em cada idade', 'Chupeta e dedo: quando e como tirar o hábito', 'Cárie na primeira infância: como prevenir', 'Creme dental com flúor para criança: quanto usar', 'Dente de leite precisa de tratamento? Precisa', 'Pancada no dente da criança: o que fazer na hora', 'Medo de dentista: como preparar a criança'],
+      c: ['Manejo do comportamento infantil: técnicas', 'Selantes e verniz fluoretado: evidências atuais', 'Hipomineralização molar-incisivo (HMI): conduta', 'Mínima intervenção em dentes decíduos'] },
+    { id: 'protese', s: 'Prótese dentária', n: 'Prótese Dentária',
+      p: ['Prótese fixa, removível ou total: diferenças', 'Dentadura nova: como se adaptar nas primeiras semanas', 'Coroa de cerâmica: quando é indicada', 'Como limpar e guardar a prótese removível', 'Sinais de que a prótese precisa ser trocada', 'Ponte fixa ou implante: o que considerar', 'Prótese nova e alimentação: dicas para os primeiros dias', 'Quanto tempo dura uma prótese e o que influencia'],
+      c: ['Fluxo digital com escaneamento intraoral', 'Seleção de materiais cerâmicos', 'Oclusão em prótese sobre implante', 'Moldagem convencional ou digital: quando usar cada uma'] },
+    { id: 'hof', s: 'Harmonização orofacial', n: 'Harmonização Orofacial',
+      p: ['Harmonização orofacial: o que é e o que não é', 'Toxina botulínica no bruxismo: como funciona', 'Preenchimento labial: expectativas realistas', 'Sorriso gengival: quando a toxina pode ajudar', 'Naturalidade: por que menos costuma ser mais', 'Cuidados antes do procedimento e na recuperação', 'Como verificar se o profissional é habilitado', 'Riscos e contraindicações: o que perguntar na consulta'],
+      c: ['Anatomia de risco na face: zonas de atenção', 'Intercorrências com preenchedores: protocolo de manejo', 'Avaliação facial e planejamento ético', 'Limites da atuação odontológica no cenário atual'] },
+    { id: 'cirurgia', s: 'Cirurgia bucomaxilofacial', n: 'Cirurgia e Traumatologia Bucomaxilofaciais',
+      p: ['Siso: quando é preciso extrair', 'Como se preparar para uma cirurgia na boca', 'Cuidados nos primeiros dias após a extração', 'Inchaço e dor depois da cirurgia: o que é esperado', 'Cirurgia ortognática: para quem é indicada', 'Fratura no rosto: atendimento e recuperação', 'Dente incluso: o que significa', 'O que comer depois de uma cirurgia na boca'],
+      c: ['Terceiros molares: avaliação de risco antes da exodontia', 'Controle da dor pós-operatória: protocolos', 'Planejamento virtual em cirurgia ortognática', 'Pacientes anticoagulados em cirurgia oral'] },
+    { id: 'dtm', s: 'DTM e dor orofacial', n: 'Disfunção Temporomandibular e Dor Orofacial',
+      p: ['Estalo na mandíbula: quando se preocupar', 'Dor de cabeça pode ter relação com a mandíbula?', 'Placa para bruxismo: para que serve', 'Estresse e dor na face: a relação', 'Boca travada: o que fazer', 'Hábitos do dia a dia que sobrecarregam a mandíbula', 'DTM tem tratamento? Como funciona', 'Dor ao mastigar: possíveis causas'],
+      c: ['DC/TMD: como aplicar o diagnóstico no consultório', 'Bruxismo do sono e em vigília: condutas', 'Placas oclusais: indicações baseadas em evidência', 'Dor orofacial crônica: quando trabalhar em equipe'] },
+    { id: 'ofm', s: 'Ortopedia funcional dos maxilares', n: 'Ortopedia Funcional dos Maxilares',
+      p: ['Respiração pela boca e o desenvolvimento do rosto', 'Aparelho ortopédico: em que idade começar', 'Mastigação e desenvolvimento dos maxilares', 'Ronco e respiração bucal na infância: sinais de alerta', 'Posição da língua e posição dos dentes', 'Ortopedia funcional e ortodontia: diferenças'],
+      c: ['Janela de crescimento: o momento de intervir', 'Aparelhos funcionais: indicações e limites', 'Trabalho integrado com fonoaudiologia e otorrino'] },
+    { id: 'estomatologia', s: 'Estomatologia', n: 'Estomatologia',
+      p: ['Afta que não cicatriza: quando investigar', 'Câncer de boca: sinais para observar', 'Autoexame da boca em 5 passos', 'Manchas brancas ou vermelhas na boca: o que podem ser', 'Boca seca: causas e cuidados', 'Herpes labial: cuidados e prevenção'],
+      c: ['Lesões potencialmente malignas: conduta e biópsia', 'Manifestações bucais de doenças sistêmicas', 'Rastreamento do câncer de boca no consultório'] },
+    { id: 'odontogeriatria', s: 'Odontogeriatria', n: 'Odontogeriatria',
+      p: ['Saúde bucal na terceira idade: cuidados essenciais', 'Prótese e envelhecimento: quando ajustar', 'Boca seca causada por remédios: o que fazer', 'Como ajudar um idoso na higiene bucal', 'Perder dentes não é consequência normal da idade', 'Saúde bucal e alimentação do idoso'],
+      c: ['Atendimento ao paciente que usa muitos medicamentos', 'Atendimento domiciliar e em instituições de longa permanência', 'Cárie radicular: prevenção e tratamento'] },
+    { id: 'pne', s: 'Pacientes com necessidades especiais', n: 'Odontologia para Pacientes com Necessidades Especiais',
+      p: ['Atendimento odontológico para pessoas com deficiência', 'Autismo e consulta odontológica: como adaptar a visita', 'Higiene bucal: dicas para cuidadores', 'Quando a sedação ou a anestesia geral é indicada', 'Acessibilidade no consultório odontológico', 'Prevenção em casa: rotina de cuidados'],
+      c: ['Manejo do comportamento e dessensibilização', 'Atendimento hospitalar e sob anestesia geral: indicações', 'Interações medicamentosas mais comuns'] },
+    { id: 'radiologia', s: 'Radiologia e imaginologia', n: 'Radiologia Odontológica e Imaginologia',
+      p: ['Raio X odontológico é seguro? Entenda a dose', 'Panorâmica e tomografia: para que serve cada uma', 'Por que o dentista pede exames de imagem', 'Gestante pode fazer radiografia odontológica?', 'Como se preparar para o exame de imagem', 'Escaneamento intraoral: o que é'],
+      c: ['Indicação criteriosa da tomografia (ALARA e ALADA)', 'Achados incidentais em tomografias: conduta', 'Laudo radiográfico: o que não pode faltar'] },
+    { id: 'esporte', s: 'Odontologia do esporte', n: 'Odontologia do Esporte',
+      p: ['Protetor bucal: por que usar no esporte', 'Protetor de farmácia ou personalizado: diferenças', 'Dente quebrou no jogo: o que fazer na hora', 'Saúde bucal e desempenho esportivo', 'Bebidas esportivas e desgaste dos dentes', 'Apertar os dentes durante o treino'],
+      c: ['Confecção do protetor bucal personalizado', 'Trauma dental no esporte: protocolo de atendimento', 'Avaliação odontológica do atleta'] },
+    { id: 'protesebmf', s: 'Prótese bucomaxilofacial', n: 'Prótese Bucomaxilofacial',
+      p: ['O que é a prótese bucomaxilofacial', 'Reabilitação após tratamento de câncer de cabeça e pescoço', 'Próteses de olho, nariz e orelha: como são feitas', 'Cuidados diários com a prótese facial', 'Qualidade de vida depois da reabilitação', 'Trabalho em equipe: oncologia, cirurgia e prótese'],
+      c: ['Obturadores palatinos: planejamento', 'Materiais para próteses faciais', 'Integração com a equipe de oncologia'] },
+    { id: 'patologia', s: 'Patologia oral e maxilofacial', n: 'Patologia Oral e Maxilofacial',
+      p: ['Biópsia na boca: o que é e por que fazer', 'Caroço na boca: quando procurar o dentista', 'O que o exame da biópsia revela', 'Lesões comuns na boca e o que significam', 'Prevenção do câncer de boca', 'Como funciona o laudo e o acompanhamento'],
+      c: ['Como enviar uma biópsia corretamente', 'Lesões ósseas dos maxilares: diagnóstico diferencial', 'Correlação clínico-patológica'] },
+    { id: 'trabalho', s: 'Odontologia do trabalho', n: 'Odontologia do Trabalho',
+      p: ['Saúde bucal e faltas no trabalho', 'Poeira, ruído e produtos químicos: efeitos na boca', 'Programas de saúde bucal nas empresas', 'Dor de dente e produtividade', 'Exame odontológico admissional e periódico', 'Bruxismo e estresse no trabalho'],
+      c: ['Atestado odontológico: aspectos legais', 'Doenças bucais ocupacionais', 'Como implantar um programa de saúde bucal na empresa'] },
+    { id: 'legal', s: 'Odontologia legal', n: 'Odontologia Legal',
+      p: ['Por que guardar os documentos do seu tratamento', 'Prontuário odontológico: seus direitos', 'Identificação humana pelos dentes: como funciona', 'Perícia odontológica: quando é necessária', 'Termo de consentimento: o que ler antes de assinar', 'O que esperar de um tratamento: direitos e deveres'],
+      c: ['Prontuário como proteção: o que registrar', 'Termo de consentimento bem feito: elementos essenciais', 'LGPD no consultório odontológico'] },
+    { id: 'coletiva', s: 'Saúde coletiva', n: 'Saúde Coletiva',
+      p: ['Flúor na água: por que é importante', 'Saúde bucal no SUS: o que é oferecido', 'Prevenção de cárie na comunidade', 'Saúde bucal na escola', 'Prevenção do câncer de boca na comunidade', 'Saúde bucal na gestação'],
+      c: ['Indicadores de saúde bucal e planejamento', 'Atuação na Estratégia Saúde da Família', 'Vigilância em saúde bucal'] },
+    { id: 'acupuntura', s: 'Acupuntura', n: 'Acupuntura',
+      p: ['Acupuntura na odontologia: para que é usada', 'Acupuntura e dor na mandíbula: o que se sabe', 'Ansiedade na cadeira do dentista: abordagens complementares', 'Como é uma sessão de acupuntura no consultório', 'Complementar, não substituto do tratamento', 'Quem pode e quem não deve fazer'],
+      c: ['Evidências da acupuntura em DTM e dor orofacial', 'Integração com o tratamento convencional', 'Biossegurança na acupuntura'] },
+    { id: 'homeopatia', s: 'Homeopatia', n: 'Homeopatia',
+      p: ['Homeopatia na odontologia: o que é', 'Complementar, não substituto: o lugar dela no tratamento', 'Como funciona a consulta homeopática odontológica', 'Por que manter o tratamento odontológico indicado', 'Dúvidas frequentes sobre homeopatia na odontologia', 'Riscos da automedicação'],
+      c: ['Regulamentação da homeopatia na odontologia', 'Comunicação responsável sobre terapias complementares', 'Registro das terapias complementares no prontuário'] },
+    { id: 'ceof', s: 'Cirurgia estética orofacial', n: 'Cirurgia Estética Orofacial',
+      p: ['Cirurgia estética orofacial: a nova especialidade', 'Bichectomia: indicações e cuidados', 'Avaliação antes de uma cirurgia estética na face', 'Recuperação: o que esperar nas primeiras semanas', 'Expectativas realistas em cirurgia estética', 'Como verificar se o profissional é habilitado'],
+      c: ['Ambientes exigidos pela Resolução CFO-286/2026', 'Segurança do paciente em procedimentos estéticos', 'Cenário regulatório e limites de atuação'] }
+  ];
+
+  var FMT = { foto: 1, arte: 1, reels: 1, legenda: 1 };
+  var TOM = {
+    acolhedor: 'acolhedor e próximo, como numa conversa no consultório',
+    direto: 'direto e objetivo, sem rodeios',
+    leve: 'leve e bem-humorado, sem banalizar a saúde'
+  };
+  var ORDEM = ['dentista', 'equipe', 'paciente', 'antes', 'depois', 'exame', 'proced', 'outra'];
+  var ROLES = {
+    dentista: 'Dentista', equipe: 'Equipe', paciente: 'Paciente', antes: 'Antes', depois: 'Depois',
+    exame: 'Radiografia ou exame', proced: 'Procedimento', outra: 'Outra'
+  };
+  var DESC = {
+    dentista: 'foto do dentista que assina o post',
+    equipe: 'foto da equipe',
+    paciente: 'foto de paciente (retrato ou sorriso)',
+    antes: 'foto do ANTES de um caso clínico real',
+    depois: 'foto do DEPOIS do mesmo caso clínico',
+    exame: 'radiografia ou exame de imagem',
+    proced: 'foto de procedimento',
+    outra: 'imagem de apoio'
+  };
+  var MAXF = 12;
+  var KEY = 'agPromptsOdonto.v1';
+  var KEYLOGO = 'agPromptsOdonto.logo.v1';
+  var S = { esp: 'clinico', fmt: 'legenda', arte: 'carrossel', dur: '30', tam: 'completa', pub: 'pacientes', ti: 0, livre: '', nome: '', cro: '', titulo: '', clinica: '', cid: '', rt: '', tom: 'acolhedor', cfo: false, aberto: true };
+  var logo = '';
+  var fotos = [];
+  var seq = 0;
+  var pend = 'outra';
+  var logoMostrada = null;
+  var tmToast = null, tmStamp = null, tmBtn = null;
+
+  function $(id) { return document.getElementById(id); }
+  function tr(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function norm(s) {
+    var de = 'áàâãäéèêëíìîïóòôõöúùûüç', para = 'aaaaaeeeeiiiiooooouuuuc';
+    s = String(s).toLowerCase();
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var k = de.indexOf(s.charAt(i));
+      out += k < 0 ? s.charAt(i) : para.charAt(k);
+    }
+    return out;
+  }
+  function ponto(s) { return s.replace(/([^.])\.\.(?!\.)/g, '$1.'); }
+  function lcFirst(s) { return s ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
+  function byId(id) {
+    for (var i = 0; i < ESP.length; i++) { if (ESP[i].id === id) { return ESP[i]; } }
+    return null;
+  }
+  function esp() { return byId(S.esp) || ESP[0]; }
+  function temas() { return S.pub === 'colegas' ? esp().c : esp().p; }
+  function temaAtual() { return tr(S.livre) || temas()[S.ti] || temas()[0]; }
+  function fem() { return /^\s*dra\b/i.test(S.nome); }
+  function prof() { return fem() ? 'cirurgiã-dentista' : 'cirurgião-dentista'; }
+  function Prof() { return fem() ? 'Cirurgiã-Dentista' : 'Cirurgião-Dentista'; }
+  function qtd(role) {
+    var c = 0;
+    for (var i = 0; i < fotos.length; i++) { if (fotos[i].role === role) { c++; } }
+    return c;
+  }
+  function reduz() {
+    try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+
+  function load() {
+    try {
+      var raw = window.localStorage ? window.localStorage.getItem(KEY) : null;
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in S) {
+          if (S.hasOwnProperty(k) && o && o.hasOwnProperty(k) && typeof o[k] === typeof S[k]) { S[k] = o[k]; }
+        }
+        S.aberto = false;
+      }
+    } catch (e) { /* sem armazenamento: segue com o padrão */ }
+    try {
+      var lg = window.localStorage ? window.localStorage.getItem(KEYLOGO) : '';
+      if (lg && lg.indexOf('data:image/') === 0) { logo = lg; }
+    } catch (e2) { /* ignora */ }
+    if (!byId(S.esp)) { S.esp = 'clinico'; }
+    if (!FMT[S.fmt]) { S.fmt = 'legenda'; }
+    if (!TOM[S.tom]) { S.tom = 'acolhedor'; }
+    if (S.pub !== 'colegas') { S.pub = 'pacientes'; }
+    if (S.arte !== 'post') { S.arte = 'carrossel'; }
+    if (S.dur !== '60') { S.dur = '30'; }
+    if (S.tam !== 'curta') { S.tam = 'completa'; }
+    if (!(S.ti >= 0 && S.ti < temas().length)) { S.ti = 0; }
+  }
+  function save() {
+    try { if (window.localStorage) { window.localStorage.setItem(KEY, JSON.stringify(S)); } } catch (e) { /* ignora */ }
+  }
+  function saveLogo() {
+    try {
+      if (!window.localStorage) { return; }
+      if (logo) { window.localStorage.setItem(KEYLOGO, logo); } else { window.localStorage.removeItem(KEYLOGO); }
+    } catch (e) { /* sem espaço: a logomarca vale só nesta sessão */ }
+  }
+
+  function quemSou(e, clin) {
+    var nome = tr(S.nome), cro = tr(S.cro), cid = tr(S.cid), cl = tr(S.clinica), ti = tr(S.titulo), rt = tr(S.rt), t;
+    if (clin) {
+      t = 'Somos uma clínica odontológica' + (cid ? ' em ' + cid : '') + (cl ? ', chamada ' + cl : '') + '.';
+      if (nome) { t += ' Quem assina os posts é ' + nome + '.'; }
+      if (cro) { t += ' Registro no CRO: ' + cro + '.'; }
+      if (rt) { t += ' Responsável técnico: ' + rt + '.'; }
+      return ponto(t);
+    }
+    var quem;
+    if (ti) { quem = lcFirst(ti); }
+    else if (e.id === 'clinico') { quem = prof(); }
+    else { quem = prof() + ' com atuação em ' + e.n.toLowerCase(); }
+    t = 'Sou ' + (nome ? nome + ', ' : '') + quem + (cid ? ', em ' + cid : '') + '.';
+    if (ti && e.id !== 'clinico') { t += ' O conteúdo é da área de ' + e.n + '.'; }
+    if (cl) { t += ' Atendo na clínica ' + cl + '.'; }
+    if (cro) { t += ' Meu registro: ' + cro + '.'; }
+    return ponto(t);
+  }
+
+  function assinatura(e, clin) {
+    var nome = tr(S.nome), cro = tr(S.cro), cl = tr(S.clinica), ti = tr(S.titulo), rt = tr(S.rt), p = [];
+    if (clin) {
+      if (cl) { p.push(cl); }
+      if (nome) { p.push(nome); }
+      if (cro) { p.push(cro); }
+      if (rt) { p.push('Responsável técnico: ' + rt); }
+    } else {
+      if (nome) { p.push(nome); }
+      if (ti) { p.push(ti); } else if (nome || cro) { p.push(Prof()); }
+      if (cro) { p.push(cro); }
+      if (cl) { p.push(cl); }
+    }
+    return p.length ? '"' + p.join(' · ') + '"' : '';
+  }
+
+  function imagens() {
+    var L = [], i;
+    if (!fotos.length && !logo) { return L; }
+    L.push('Imagens anexadas (estou enviando junto com este texto, nesta ordem):');
+    for (i = 0; i < fotos.length; i++) { L.push('- Imagem ' + (i + 1) + ': ' + DESC[fotos[i].role] + '.'); }
+    if (logo) { L.push('- Imagem ' + (fotos.length + 1) + ': logomarca.'); }
+    L.push('');
+    L.push('Regras para as imagens:');
+    if (fotos.length) {
+      L.push('- Use as fotos exatamente como estão: não retoque nem altere rostos, dentes, cores, pele ou o resultado clínico. Se precisar cortar, mantenha o enquadramento.');
+    }
+    if (qtd('antes') && qtd('depois')) {
+      L.push('- Mostre o antes e o depois lado a lado, no mesmo enquadramento, com os rótulos "Antes" e "Depois".');
+    }
+    if (logo) {
+      L.push('- Aplique a logomarca como está, pequena e discreta (canto ou rodapé), sem redesenhar nem mudar as cores.');
+    }
+    L.push('- Se você não consegue ver as imagens, me avise antes de começar.');
+    L.push('');
+    return L;
+  }
+
+  function tarefa(e, tema, pac, clin, cid) {
+    var T = [], q = '"' + tema + '"', temF = fotos.length > 0, temAss = !!assinatura(e, clin);
+    var cta = pac ? 'salvar, compartilhar ou agendar uma avaliação' + (cid ? ' em ' + cid : '') : 'salvar, enviar para um colega ou comentar';
+    if (S.fmt === 'foto') {
+      T.push('Crie uma imagem para um post do Instagram sobre o tema ' + q + '.');
+      T.push('- Formato vertical 4:5 (1080 × 1350 px).');
+      if (temF) {
+        T.push('- Monte a imagem a partir das fotos anexadas. Elas são reais: não invente pessoas, dentes ou resultados que não estejam nelas.');
+        if (qtd('dentista')) { T.push('- Mantenha rosto, cabelo, tom de pele e traços do dentista exatamente como na foto, com expressão natural.'); }
+        if (qtd('equipe')) { T.push('- Mantenha as pessoas da equipe fiéis à foto, sem mudar a aparência de ninguém.'); }
+      } else {
+        T.push('- Estilo: foto editorial realista, luz natural suave, consultório moderno e limpo, cores claras, fundo levemente desfocado.');
+        T.push('- Escolha uma cena simples que represente o tema, sem texto escrito na imagem.');
+      }
+      T.push('Depois da imagem, escreva uma legenda curta (até 300 caracteres) ' + (temAss ? 'com a assinatura e ' : 'com ') + 'até 5 hashtags.');
+    } else if (S.fmt === 'arte' && S.arte === 'carrossel') {
+      T.push('Crie um carrossel para o feed do Instagram sobre o tema ' + q + '.');
+      T.push('- 7 slides verticais 4:5 (1080 × 1350 px).');
+      T.push('- Slide 1 (capa): título de até 8 palavras que desperte curiosidade e um subtítulo curto.');
+      T.push('- Slides 2 a 6: uma ideia por slide, até 25 palavras cada, em sequência lógica.');
+      T.push('- Slide 7: fechamento com uma chamada para ' + cta + (temAss ? ', e a assinatura' : '') + '.');
+      T.push('- Para cada slide, entregue o texto, a palavra ou frase a destacar e uma sugestão de imagem ou ilustração.');
+      if (temF) { T.push('- Use as fotos anexadas nos slides em que fizerem sentido e diga, em cada slide, qual imagem entra (pelo número).'); }
+      T.push('- Direção de arte: visual limpo, no máximo 2 fontes e 3 cores, texto grande e legível no celular e bastante respiro.');
+      T.push('Depois, escreva a legenda do post (até 800 caracteres, com até 5 hashtags).');
+      T.push('Se você gera imagens, crie a capa no formato 4:5, com o título bem legível, depois de me mostrar os textos.');
+    } else if (S.fmt === 'arte') {
+      T.push('Crie um post único (uma imagem) para o feed do Instagram sobre o tema ' + q + '.');
+      T.push('- Formato vertical 4:5 (1080 × 1350 px).');
+      T.push('- Entregue o título da arte (até 8 palavras), uma linha de apoio (até 15 palavras), a sugestão de imagem ou ilustração e a direção de arte (fontes, cores e composição).');
+      if (temF) { T.push('- Use as fotos anexadas e diga qual imagem entra (pelo número).'); }
+      T.push('- Visual limpo, texto grande e legível no celular' + (temAss ? ' e a assinatura discreta no rodapé' : '') + '.');
+      T.push('Depois, escreva a legenda do post (até 800 caracteres, com até 5 hashtags), terminando com uma chamada para ' + cta + '.');
+      T.push('Se você gera imagens, crie a arte com o título bem legível.');
+    } else if (S.fmt === 'reels') {
+      var s60 = S.dur === '60';
+      T.push('Crie o roteiro de um Reels de até ' + (s60 ? '60' : '30') + ' segundos sobre o tema ' + q + '.');
+      T.push('- Três opções de gancho para os 3 primeiros segundos, cada uma com a fala e o texto na tela.');
+      T.push('- Roteiro em ' + (s60 ? '6 a 8' : '4 ou 5') + ' cenas, com o tempo de cada uma (ex.: 0–3 s), ' + (clin ? 'o que é falado' : 'o que eu falo') + ', o texto na tela e a imagem de apoio.');
+      T.push('- Falas curtas e naturais, em primeira pessoa, fáceis de ler num teleprompter.');
+      T.push('- Fechamento com uma chamada para ' + cta + (temAss ? ', e a assinatura na tela' : '') + '.');
+      T.push('- Texto da capa do Reels (até 6 palavras).');
+      T.push('- Legenda curta (até 300 caracteres) com até 5 hashtags.');
+      if (temF) { T.push('- Diga em quais cenas entram as fotos anexadas (pelo número).'); }
+      T.push('Imagens de apoio possíveis: ' + (clin ? 'alguém da equipe falando para a câmera' : 'eu falando para a câmera') + ', o consultório, materiais, modelos e ilustrações' + (temF ? ', além das fotos anexadas.' : '.'));
+    } else {
+      T.push('Escreva a legenda de um post do Instagram sobre o tema ' + q + '.');
+      T.push('- Primeira linha: um gancho de até 12 palavras que faça a pessoa parar de rolar o feed.');
+      T.push('- Corpo em parágrafos curtos ou tópicos, com uma informação útil de verdade.');
+      T.push('- Uma pergunta para estimular comentários.');
+      T.push('- Chamada para ' + cta + '.');
+      if (temF) { T.push('- Considere as fotos anexadas: descreva o que aparece nelas, sem inventar detalhes.'); }
+      T.push('- ' + (temAss ? 'Assinatura e até' : 'Até') + ' 5 hashtags específicas, em letras minúsculas.');
+      T.push('- Tamanho: ' + (S.tam === 'curta' ? 'até 300 caracteres.' : 'entre 800 e 1.200 caracteres.'));
+      T.push('Entregue a legenda pronta para copiar, sem comentários antes dela.');
+    }
+    return T;
+  }
+
+  function regras(e, clin) {
+    var R = [], ass = assinatura(e, clin);
+    R.push('- Conteúdo educativo e verdadeiro. Não invente estudos, números ou estatísticas e não afirme benefícios que a evidência científica não sustente. Se citar algum dado, liste no final, separado do texto, as fontes para eu conferir.');
+    if (S.cfo) {
+      R.push('- Lembrete das regras de publicidade do CFO, que eu vou conferir antes de publicar: sem preços, descontos, promoções, sorteios ou serviço gratuito; sem promessa de resultado nem termos absolutos como "garantido", "sem dor" ou "o melhor"; sem críticas a colegas ou a outras clínicas.');
+      R.push('- Fotos de pacientes e de antes e depois só de casos reais e com consentimento por escrito do paciente (Res. CFO-196/2019). Não crie essas imagens por IA.');
+      R.push('- Não dê diagnóstico nem indicação de tratamento pela publicação: oriente a pessoa a procurar uma avaliação.');
+      R.push('- Nome, profissão e CRO devem constar na publicação, e título de especialista só vale se estiver registrado no CRO.');
+    }
+    R.push(ass ? '- Termine com a assinatura ' + ass + '.' : '- Não coloque assinatura nem invente nome, registro ou endereço.');
+    return R;
+  }
+
+  function montarPrompt() {
+    var e = esp(), clin = e.id === 'clinica', pac = S.pub === 'pacientes';
+    var cid = tr(S.cid);
+    var L = [];
+    L.push('Você é estrategista de conteúdo para Instagram na área da odontologia, com experiência em comunicação em saúde. Vou passar o contexto, a tarefa e as regras. Siga tudo.');
+    L.push('');
+    L.push('Contexto:');
+    L.push(quemSou(e, clin));
+    L.push('');
+    L = L.concat(imagens());
+    L.push('Público e tom:');
+    L.push(pac
+      ? '- Público: pacientes e possíveis pacientes, sem formação em odontologia. Use palavras simples e frases curtas; se precisar de um termo técnico, explique logo em seguida.'
+      : '- Público: cirurgiões-dentistas e estudantes de odontologia. Use linguagem técnica correta e baseie-se em evidência científica atual.');
+    L.push('- Tom: ' + TOM[S.tom] + '.');
+    L.push('');
+    L.push('Tarefa:');
+    L = L.concat(tarefa(e, temaAtual(), pac, clin, cid));
+    L.push('');
+    L.push('Regras:');
+    L = L.concat(regras(e, clin));
+    L.push('');
+    L.push('Estilo:');
+    L.push('- Português do Brasil, ' + (clin ? 'na voz da clínica (primeira pessoa do plural)' : 'em primeira pessoa, do jeito que eu falaria') + ', natural e humano.');
+    L.push('- Evite clichês de texto de IA, como "no mundo de hoje", "mergulhe", "desvende", "jornada", "transforme seu sorriso", "cuidado de excelência" e "não é só X, é Y".');
+    L.push('- No máximo 3 emojis no texto todo e no máximo 5 hashtags (limite atual do Instagram).');
+    L.push('- Se faltar alguma informação essencial, me pergunte antes de começar.');
+    return L.join('\n');
+  }
+
+  function tituloFmt() {
+    if (S.fmt === 'foto') { return fotos.length ? 'Imagem montada com suas fotos' : 'Foto gerada por IA'; }
+    if (S.fmt === 'arte') { return S.arte === 'post' ? 'Arte · post único' : 'Arte · carrossel de 7 slides'; }
+    if (S.fmt === 'reels') { return 'Roteiro de Reels · até ' + S.dur + ' s'; }
+    return S.tam === 'curta' ? 'Legenda curta' : 'Legenda completa';
+  }
+
+  function renderEsp() {
+    var e = esp();
+    $('pickbox').hidden = !S.aberto;
+    $('picked').hidden = S.aberto;
+    $('pickname').textContent = e.s;
+    if (!S.aberto) { return; }
+    var q = norm(tr($('busca').value)), html = '';
+    for (var i = 0; i < ESP.length; i++) {
+      var x = ESP[i];
+      if (q && norm(x.s + ' ' + x.n).indexOf(q) < 0) { continue; }
+      html += '<button type="button" class="chip" data-esp="' + x.id + '" aria-pressed="' + (x.id === S.esp ? 'true' : 'false') + '">' + esc(x.s) + '</button>';
+    }
+    $('grid').innerHTML = html || '<p class="vazio">Nenhuma área com esse nome. Tente outra palavra ou escolha Clínico geral.</p>';
+  }
+
+  function setSeg(k, v) {
+    var b = document.querySelectorAll('[data-k="' + k + '"]');
+    for (var i = 0; i < b.length; i++) { b[i].setAttribute('aria-pressed', b[i].getAttribute('data-v') === v ? 'true' : 'false'); }
+  }
+
+  function renderFmt() {
+    var b = document.querySelectorAll('[data-fmt]');
+    for (var i = 0; i < b.length; i++) { b[i].setAttribute('aria-pressed', b[i].getAttribute('data-fmt') === S.fmt ? 'true' : 'false'); }
+    $('o-arte').hidden = S.fmt !== 'arte';
+    $('o-reels').hidden = S.fmt !== 'reels';
+    $('o-legenda').hidden = S.fmt !== 'legenda';
+    setSeg('arte', S.arte); setSeg('dur', S.dur); setSeg('tam', S.tam); setSeg('pub', S.pub); setSeg('tom', S.tom);
+  }
+
+  function renderTemas() {
+    var list = temas(), livre = tr(S.livre), html = '';
+    for (var i = 0; i < list.length; i++) {
+      html += '<button type="button" class="tema" data-ti="' + i + '" aria-pressed="' + (!livre && i === S.ti ? 'true' : 'false') + '"><i aria-hidden="true"></i><span>' + esc(list[i]) + '</span></button>';
+    }
+    $('temas').innerHTML = html;
+    $('l-temas').textContent = list.length + ' temas de ' + esp().s.toLowerCase() + ' para ' + (S.pub === 'colegas' ? 'colegas' : 'pacientes');
+  }
+
+  function renderPerfil() {
+    var clin = esp().id === 'clinica';
+    $('f-rt').hidden = !clin;
+    $('cfo').checked = !!S.cfo;
+  }
+
+  var IMG_VAZIO = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></svg>';
+
+  function renderLogo() {
+    if (logoMostrada === logo) { return; }
+    logoMostrada = logo;
+    $('logoprev').innerHTML = logo ? '<img alt="Prévia da logomarca" src="' + logo + '">' : IMG_VAZIO;
+    $('rmlogo').hidden = !logo;
+    $('logobtn').textContent = logo ? 'Trocar logomarca' : 'Escolher logomarca';
+    var rl = $('rx-logo');
+    rl.innerHTML = logo ? '<img alt="" src="' + logo + '">' : '';
+    rl.hidden = !logo;
+    $('rx-top').className = logo ? 'rx-top com' : 'rx-top';
+  }
+
+  function opcoes(sel) {
+    var h = '';
+    for (var i = 0; i < ORDEM.length; i++) {
+      h += '<option value="' + ORDEM[i] + '"' + (ORDEM[i] === sel ? ' selected' : '') + '>' + ROLES[ORDEM[i]] + '</option>';
+    }
+    return h;
+  }
+
+  function renderFotos() {
+    var h = '', f;
+    for (var i = 0; i < fotos.length; i++) {
+      f = fotos[i];
+      h += '<div class="foto"><img src="' + f.url + '" alt="Foto ' + (i + 1) + ': ' + esc(ROLES[f.role]) + '">' +
+        '<div class="fmeta"><label class="vh" for="fr' + f.id + '">Tipo da foto ' + (i + 1) + '</label>' +
+        '<select id="fr' + f.id + '" data-frole="' + f.id + '">' + opcoes(f.role) + '</select>' +
+        '<button type="button" class="link" data-act="rmfoto" data-id="' + f.id + '">Remover</button></div></div>';
+    }
+    $('fotos').innerHTML = h || '<p class="vazio">Nenhuma foto adicionada.</p>';
+  }
+
+  function renderRx() {
+    var e = esp(), clin = e.id === 'clinica';
+    var nome = tr(S.nome), cro = tr(S.cro), cid = tr(S.cid), cl = tr(S.clinica), ti = tr(S.titulo);
+    var grande = clin ? (cl || nome) : (nome || cl);
+    var outro = clin ? (cl && nome ? nome : '') : (nome && cl ? cl : '');
+    var nm = $('rx-nome');
+    nm.textContent = grande || 'Seu nome ou o da clínica';
+    nm.className = grande ? 'rx-nome' : 'rx-nome sem';
+    var meta = ti || (clin ? 'Clínica odontológica' : Prof());
+    if (cro) { meta += ' · ' + cro; }
+    $('rx-meta').textContent = meta;
+    var sub = [];
+    if (outro) { sub.push(outro); }
+    if (cid) { sub.push(cid); }
+    $('rx-cid').textContent = sub.length ? sub.join(' · ') : (grande ? '' : 'Todos os dados são opcionais (passo 3)');
+    $('rx-fmt').textContent = tituloFmt();
+    $('rx-pub').textContent = 'Para ' + (S.pub === 'colegas' ? 'colegas dentistas' : 'pacientes') + ' · tom ' + S.tom;
+    $('rx-tema').textContent = temaAtual();
+    var nf = fotos.length, partes = [];
+    if (nf) { partes.push(nf + (nf === 1 ? ' foto' : ' fotos')); }
+    if (logo) { partes.push('logomarca'); }
+    var uso = S.fmt === 'foto' ? 'cole no ChatGPT ou no Gemini, que geram imagens.' : 'copie e cole no ChatGPT, no Claude ou no Gemini.';
+    if (partes.length) { uso += ' Anexe as mesmas imagens, na ordem do prompt.'; }
+    $('rx-uso').textContent = uso;
+    $('rx-anx').textContent = partes.length ? 'Anexos: ' + partes.join(' + ') : '';
+    $('rx-anx').hidden = !partes.length;
+    $('enviar').hidden = !partes.length;
+    $('ptxt').textContent = montarPrompt();
+    $('bar-t').textContent = tituloFmt();
+    $('bar-s').textContent = e.s + ' · toque para ver';
+  }
+
+  function render() {
+    renderEsp(); renderFmt(); renderTemas(); renderPerfil(); renderLogo(); renderRx(); save();
+  }
+
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast on';
+    clearTimeout(tmToast);
+    tmToast = setTimeout(function () { t.className = 'toast'; }, 3600);
+  }
+
+  function marcarCopiado() {
+    var st = $('stamp');
+    st.className = 'stamp';
+    void st.offsetWidth;
+    st.className = 'stamp on';
+    clearTimeout(tmStamp);
+    tmStamp = setTimeout(function () { st.className = 'stamp'; }, 1900);
+    var labels = document.querySelectorAll('.cp-t');
+    for (var i = 0; i < labels.length; i++) { labels[i].textContent = 'Copiado'; }
+    clearTimeout(tmBtn);
+    tmBtn = setTimeout(function () {
+      for (var j = 0; j < labels.length; j++) { labels[j].textContent = 'Copiar prompt'; }
+    }, 1900);
+    toast(fotos.length || logo
+      ? 'Prompt copiado. Cole na conversa e anexe as imagens.'
+      : (S.fmt === 'foto' ? 'Prompt copiado. Cole no ChatGPT ou no Gemini.' : 'Prompt copiado. Cole no ChatGPT, no Claude ou no Gemini.'));
+  }
+
+  function copiarAntigo(txt) {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, txt.length); } catch (e) { /* ignora */ }
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function abrirPrompt(abrir) {
+    var p = $('ptxt'), v = $('ver');
+    if (abrir) { p.className = 'ptxt full'; } else { p.className = 'ptxt'; }
+    v.textContent = abrir ? 'Recolher prompt' : 'Ver prompt completo';
+    v.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+  }
+
+  function selecionarManual() {
+    abrirPrompt(true);
+    var p = $('ptxt');
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(p);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+    } catch (e) { /* ignora */ }
+    if (p.scrollIntoView) { p.scrollIntoView(true); }
+    toast('Não consegui copiar sozinho. O texto ficou selecionado: use Copiar do seu aparelho.');
+  }
+
+  function copiar() {
+    var txt = montarPrompt();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(marcarCopiado, function () {
+          if (copiarAntigo(txt)) { marcarCopiado(); } else { selecionarManual(); }
+        });
+        return;
+      }
+    } catch (e) { /* cai para o modo antigo */ }
+    if (copiarAntigo(txt)) { marcarCopiado(); } else { selecionarManual(); }
+  }
+
+  /* ---------- imagens: leitura, redução e envio ---------- */
+  function lerImagem(file, max, png, cb) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+        var k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(w * k));
+        c.height = Math.max(1, Math.round(h * k));
+        var g = c.getContext('2d');
+        if (!png) { g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height); }
+        g.drawImage(im, 0, 0, c.width, c.height);
+        var out = '';
+        try { out = png ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.88); } catch (e) { out = ''; }
+        cb(out);
+      };
+      im.onerror = function () { cb(''); };
+      im.src = rd.result;
+    };
+    rd.onerror = function () { cb(''); };
+    rd.readAsDataURL(file);
+  }
+
+  function aoEscolherFotos(input) {
+    var arq = input.files, lista = [], i;
+    var role = pend;
+    if (!arq || !arq.length) { return; }
+    var vaga = MAXF - fotos.length;
+    if (vaga <= 0) {
+      toast('Limite de ' + MAXF + ' fotos. Remova alguma para adicionar outra.');
+      input.value = '';
+      return;
+    }
+    for (i = 0; i < arq.length && i < vaga; i++) { lista.push(arq[i]); }
+    if (arq.length > vaga) { toast('Só cabem ' + MAXF + ' fotos: as primeiras ' + vaga + ' entraram.'); }
+    input.value = '';
+    var prontas = [], falta = lista.length, falhou = 0;
+    function fim() {
+      var j;
+      for (j = 0; j < prontas.length; j++) {
+        if (prontas[j]) { seq++; fotos.push({ id: seq, role: role, url: prontas[j] }); }
+      }
+      if (falhou) { toast(falhou === 1 ? 'Não consegui abrir uma das fotos.' : 'Não consegui abrir ' + falhou + ' fotos.'); }
+      renderFotos(); renderRx();
+    }
+    function um(idx) {
+      lerImagem(lista[idx], 1600, false, function (url) {
+        prontas[idx] = url;
+        if (!url) { falhou++; }
+        falta--;
+        if (falta === 0) { fim(); }
+      });
+    }
+    for (i = 0; i < lista.length; i++) { prontas.push(''); }
+    for (i = 0; i < lista.length; i++) { um(i); }
+  }
+
+  function aoEscolherLogo(input) {
+    var arq = input.files && input.files[0];
+    if (!arq) { return; }
+    input.value = '';
+    lerImagem(arq, 480, arq.type !== 'image/jpeg', function (url) {
+      if (!url) { toast('Não consegui abrir essa imagem.'); return; }
+      logo = url;
+      saveLogo();
+      render();
+    });
+  }
+
+  function paraArquivo(url, nome) {
+    var p = url.split(','), m = /data:([^;]+)/.exec(p[0]), bin = atob(p[1]), n = bin.length, u = new Uint8Array(n), i;
+    for (i = 0; i < n; i++) { u[i] = bin.charCodeAt(i); }
+    return new File([u], nome, { type: m ? m[1] : 'image/jpeg' });
+  }
+
+  function enviar() {
+    var arqs = [], i, ext;
+    try {
+      for (i = 0; i < fotos.length; i++) { arqs.push(paraArquivo(fotos[i].url, (i + 1) + '-' + fotos[i].role + '.jpg')); }
+      if (logo) {
+        ext = logo.indexOf('data:image/png') === 0 ? 'png' : 'jpg';
+        arqs.push(paraArquivo(logo, (fotos.length + 1) + '-logomarca.' + ext));
+      }
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: arqs })) {
+        navigator.share({ files: arqs, text: montarPrompt() }).then(function () { /* enviado */ }, function (err) {
+          if (err && err.name === 'AbortError') { return; }
+          toast('Não deu para abrir o compartilhamento. Copie o prompt e anexe as fotos na conversa.');
+        });
+        return;
+      }
+    } catch (e) { /* cai para o aviso */ }
+    toast('Este navegador não envia arquivos direto. Copie o prompt e anexe as fotos na conversa.');
+  }
+
+  function irPara(id) {
+    var el = $(id);
+    if (!el || !el.scrollIntoView) { return; }
+    try { el.scrollIntoView({ behavior: reduz() ? 'auto' : 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(true); }
+  }
+
+  function achar(el) {
+    while (el && el.nodeType === 1) {
+      if (el.hasAttribute('data-esp') || el.hasAttribute('data-fmt') || el.hasAttribute('data-k') || el.hasAttribute('data-ti') || el.hasAttribute('data-act') || el.hasAttribute('data-role')) { return el; }
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  document.addEventListener('click', function (ev) {
+    var b = achar(ev.target);
+    if (!b) { return; }
+    if (b.hasAttribute('data-esp')) {
+      S.esp = b.getAttribute('data-esp');
+      S.ti = 0;
+      S.aberto = false;
+      $('busca').value = '';
+      render();
+      irPara('passo2');
+      return;
+    }
+    if (b.hasAttribute('data-fmt')) { S.fmt = b.getAttribute('data-fmt'); render(); return; }
+    if (b.hasAttribute('data-k')) {
+      var k = b.getAttribute('data-k');
+      S[k] = b.getAttribute('data-v');
+      if (k === 'pub') { S.ti = 0; }
+      render();
+      return;
+    }
+    if (b.hasAttribute('data-ti')) {
+      S.ti = parseInt(b.getAttribute('data-ti'), 10) || 0;
+      S.livre = '';
+      $('livre').value = '';
+      render();
+      return;
+    }
+    if (b.hasAttribute('data-role')) {
+      pend = b.getAttribute('data-role');
+      $('fotofile').click();
+      return;
+    }
+    var a = b.getAttribute('data-act');
+    if (a === 'trocar') { S.aberto = true; render(); $('busca').focus(); }
+    else if (a === 'copiar') { copiar(); }
+    else if (a === 'ver') { abrirPrompt($('ptxt').className.indexOf('full') < 0); }
+    else if (a === 'verrx') { irPara('receita'); }
+    else if (a === 'logo') { $('logofile').click(); }
+    else if (a === 'rmlogo') { logo = ''; saveLogo(); render(); }
+    else if (a === 'enviar') { enviar(); }
+    else if (a === 'rmfoto') {
+      var id = parseInt(b.getAttribute('data-id'), 10), nova = [], i;
+      for (i = 0; i < fotos.length; i++) { if (fotos[i].id !== id) { nova.push(fotos[i]); } }
+      fotos = nova;
+      renderFotos(); renderRx();
+    }
+    else if (a === 'limpar') {
+      S.nome = ''; S.cro = ''; S.titulo = ''; S.clinica = ''; S.cid = ''; S.rt = ''; S.cfo = false;
+      $('nome').value = ''; $('cro').value = ''; $('titulo').value = ''; $('clinica').value = ''; $('cid').value = ''; $('rt').value = '';
+      logo = ''; saveLogo();
+      fotos = [];
+      renderFotos();
+      render();
+      toast('Dados, logomarca e fotos apagados.');
+    }
+  });
+
+  function ligar(id, chave) {
+    var el = $(id);
+    el.value = S[chave] || '';
+    el.addEventListener('input', function () {
+      S[chave] = el.value;
+      renderRx();
+      save();
+    });
+  }
+
+  load();
+  ligar('nome', 'nome');
+  ligar('cro', 'cro');
+  ligar('titulo', 'titulo');
+  ligar('clinica', 'clinica');
+  ligar('cid', 'cid');
+  ligar('rt', 'rt');
+  $('livre').value = S.livre;
+  $('livre').addEventListener('input', function () { S.livre = this.value; renderTemas(); renderRx(); save(); });
+  $('busca').addEventListener('input', renderEsp);
+  $('cfo').addEventListener('change', function () { S.cfo = this.checked; renderRx(); save(); });
+  $('fotofile').addEventListener('change', function () { aoEscolherFotos(this); });
+  $('logofile').addEventListener('change', function () { aoEscolherLogo(this); });
+  $('fotos').addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t || !t.hasAttribute || !t.hasAttribute('data-frole')) { return; }
+    var id = parseInt(t.getAttribute('data-frole'), 10);
+    for (var i = 0; i < fotos.length; i++) {
+      if (fotos[i].id === id) { fotos[i].role = t.value; }
+    }
+    renderRx();
+  });
+
+  var total = 0;
+  for (var i = 0; i < ESP.length; i++) { total += ESP[i].p.length + ESP[i].c.length; }
+  $('n-areas').textContent = String(ESP.length);
+  $('n-temas').textContent = String(total);
+
+  renderFotos();
+  render();
+})();
+</script>
+</body>
+</html>
