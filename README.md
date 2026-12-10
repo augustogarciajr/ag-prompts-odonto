@@ -8,6 +8,7 @@ Monta prompts para o Instagram de dentistas, clínicas e especialidades odontol�
 
 - 26 áreas, 270 temas, 5 formatos (foto, arte, Reels, legenda, Stories)
 - Tipos de post: educativo, procedimento, caso clínico, bastidor e convite
+- Arte e Stories têm dois modos: **Imagens prontas** (padrão; o prompt manda o ChatGPT ou o Gemini desenhar cada slide já com o texto, na identidade preto e dourado) e **Só o texto** (para o criador de slides e o botão Gerar com a IA)
 - Perfil do Instituto S.A. já preenchido; tudo é opcional e editável
 - Dados e logomarca ficam só no aparelho; as fotos só na sessão
 

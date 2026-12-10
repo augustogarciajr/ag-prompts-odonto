@@ -224,6 +224,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
         <button type="button" class="fmt" data-fmt="stories" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><circle cx="12" cy="9.5" r="2.4"/><path d="M9 16.5h6"/></svg><b>Stories</b><small>Sequência de telas com interação</small></button>
       </div>
       <div class="opts" id="o-arte" hidden><div class="seg" role="group" aria-label="Tipo de arte"><button type="button" data-k="arte" data-v="carrossel">Carrossel</button><button type="button" data-k="arte" data-v="post">Post único</button></div></div>
+      <div class="opts" id="o-saida" hidden><div class="seg" role="group" aria-label="O que o prompt faz"><button type="button" data-k="saida" data-v="imagem">Imagens prontas</button><button type="button" data-k="saida" data-v="texto">Só o texto</button></div><p class="hint" id="h-saida"></p></div>
       <div class="opts" id="o-reels" hidden><div class="seg" role="group" aria-label="Duração do Reels"><button type="button" data-k="dur" data-v="30">Até 30 s</button><button type="button" data-k="dur" data-v="60">Até 60 s</button></div></div>
       <div class="opts" id="o-legenda" hidden><div class="seg" role="group" aria-label="Tamanho da legenda"><button type="button" data-k="tam" data-v="curta">Curta</button><button type="button" data-k="tam" data-v="completa">Completa</button></div></div>
 
@@ -465,7 +466,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
   var MAXF = 12;
   var KEY = 'agPromptsOdonto.v1';
   var KEYLOGO = 'agPromptsOdonto.logo.v1';
-  var S = { esp: 'ortodontia', fmt: 'arte', arte: 'carrossel', dur: '30', tam: 'completa', pub: 'pacientes', tipo: 'procedimento', voz: 'clinica', ti: 0, livre: '', caso: '', nome: SA.nome, cro: SA.cro, titulo: SA.titulo, clinica: SA.clinica, cid: SA.cid, whats: SA.whats, insta: SA.insta, end: SA.end, rt: '', tom: 'acolhedor', cfo: false, aberto: true };
+  var S = { esp: 'ortodontia', fmt: 'arte', arte: 'carrossel', saida: 'imagem', dur: '30', tam: 'completa', pub: 'pacientes', tipo: 'procedimento', voz: 'clinica', ti: 0, livre: '', caso: '', nome: SA.nome, cro: SA.cro, titulo: SA.titulo, clinica: SA.clinica, cid: SA.cid, whats: SA.whats, insta: SA.insta, end: SA.end, rt: '', tom: 'acolhedor', cfo: false, aberto: true };
   var logo = '';
   var fotos = [];
   var seq = 0;
@@ -542,6 +543,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     if (!TIPOS[S.tipo]) { S.tipo = 'educativo'; }
     if (S.voz !== 'eu') { S.voz = 'clinica'; }
     if (S.arte !== 'post') { S.arte = 'carrossel'; }
+    if (S.saida !== 'texto') { S.saida = 'imagem'; }
     if (S.dur !== '60') { S.dur = '30'; }
     if (S.tam !== 'curta') { S.tam = 'completa'; }
     if (!(S.ti >= 0 && S.ti < temas().length)) { S.ti = 0; }
@@ -640,11 +642,65 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     return L;
   }
 
+  function modoImg() { return (S.fmt === 'arte' || S.fmt === 'stories') && S.saida === 'imagem'; }
+
+  function tarefaImagem(q, temF, temAss, cta) {
+    var T = [], st = S.fmt === 'stories', post = !st && S.arte === 'post';
+    var wa = tr(S.whats), ig = tr(S.insta), en = tr(S.end), cont = [];
+    if (wa) { cont.push('WhatsApp ' + wa); }
+    if (ig) { cont.push(ig); }
+    if (en) { cont.push(en); }
+    var formato = st ? 'vertical 9:16 (1080 × 1920 px)' : 'vertical 4:5 (1080 × 1350 px)';
+    if (st) { T.push('Crie uma sequência de Stories pronta para postar no Instagram sobre o tema ' + q + ', com as imagens finais já com o texto escrito.'); }
+    else if (post) { T.push('Crie um post único pronto para postar no Instagram sobre o tema ' + q + ', com a imagem final já com o texto escrito.'); }
+    else { T.push('Crie um carrossel pronto para postar no Instagram sobre o tema ' + q + ', com as imagens finais já com o texto escrito.'); }
+    T.push('');
+    T.push('Como vamos trabalhar:');
+    if (post) {
+      T.push('- Gere a imagem do post, depois escreva a legenda.');
+    } else {
+      T.push('- Primeiro liste, em linhas curtas, o texto de cada ' + (st ? 'tela' : 'slide') + ', para eu ver o roteiro. Sem esperar minha resposta, gere em seguida a imagem ' + (st ? 'da tela 1' : 'do slide 1') + '.');
+      T.push('- Gere UMA imagem por vez. Quando eu escrever “próximo”, gere ' + (st ? 'a tela seguinte' : 'o slide seguinte') + ', com exatamente o mesmo visual.');
+      T.push('- Depois da última imagem, escreva a legenda do post.');
+    }
+    T.push('');
+    T.push('Formato e conteúdo:');
+    T.push('- Cada imagem: ' + formato + '.' + (st ? ' Deixe o texto longe das faixas do alto (cerca de 250 px) e de baixo (cerca de 340 px), que o Instagram cobre com a interface.' : ''));
+    if (post) {
+      T.push('- Título de até 8 palavras e uma linha de apoio de até 15 palavras. A palavra ou o trecho mais importante do título vai em evidência.');
+    } else if (st) {
+      T.push('- 5 a 7 telas. Tela 1: um gancho que faça a pessoa tocar para avançar. Última tela: chamada para ' + cta + (temAss ? ', e a assinatura' : '') + '.');
+      T.push('- Cada tela tem um texto de até 12 palavras. Depois de cada imagem, diga em uma linha qual recurso do Instagram colocar por cima (enquete, caixa de perguntas, quiz, contagem regressiva, link ou botão), porque ele é adicionado no app, não na imagem. Inclua pelo menos uma tela com interação.');
+    } else {
+      T.push('- Slide 1 (capa): título de até 8 palavras que desperte curiosidade e um subtítulo curto.');
+      T.push('- Slides 2 a 6: uma ideia por slide, com título curto e até 20 palavras de texto, em sequência lógica.');
+      T.push('- Slide 7: fechamento com uma chamada para ' + cta + (temAss ? ', e a assinatura' : '') + '.');
+    }
+    if (cont.length) { T.push('- No ' + (post ? 'post' : (st ? 'fechamento' : 'slide 7')) + ', escreva estes dados de contato exatamente assim: ' + cont.join(' · ') + '.'); }
+    if (temF) { T.push('- Nos ' + (st ? 'telas' : 'slides') + ' em que couber, use as fotos anexadas (pelo número), como estão.'); }
+    T.push('');
+    T.push('Identidade visual (igual em todas as imagens):');
+    T.push('- Fundo preto profundo (#080707), detalhes em dourado (#C5A065) e texto em branco quente (#F7F6F4). Visual elegante, sóbrio e premium, de clínica odontológica de alto padrão.');
+    T.push('- Título em fonte serifada clássica de alto contraste, estilo Cormorant Garamond, grande. A palavra-chave do título em dourado e itálico. Texto de apoio em fonte sem serifa leve e limpa, estilo Jost, menor.');
+    T.push('- Margens generosas, bastante espaço vazio, texto alinhado à esquerda, só dois tamanhos de letra por imagem. Um filete dourado fino como único enfeite.');
+    T.push('- Se faltar foto, use no fundo só texturas abstratas, formas geométricas ou objetos simples. Evite rostos, bocas e dentes realistas.');
+    T.push('');
+    T.push('Regras do texto dentro da imagem (importante):');
+    T.push('- Escreva exatamente o texto que você definiu, em português do Brasil, com todos os acentos e sem erro. Não invente palavras, letras, números, logotipos, selos nem marcas d’água.');
+    T.push('- Depois de gerar cada imagem, confira palavra por palavra. Se algo estiver errado ou ilegível, refaça antes de me mostrar.');
+    T.push('- Não coloque a legenda nem as hashtags dentro da imagem.');
+    T.push('- Não crie por IA fotos de pacientes, sorrisos, antes e depois nem resultados de tratamento.');
+    if (!st) { T.push('- Legenda do post: até 800 caracteres, com até 5 hashtags em letras minúsculas' + (post ? ', terminando com uma chamada para ' + cta + '.' : '.')); }
+    return T;
+  }
+
   function tarefa(e, tema, pac, clin, cid) {
     var T = [], q = '"' + tema + '"', temF = fotos.length > 0, temAss = !!assinatura(e, clin);
     var wa = tr(S.whats);
     var cta = pac ? 'salvar, compartilhar ou agendar uma avaliação' + (wa ? ' pelo WhatsApp ' + wa : (cid ? ' em ' + cid : '')) : 'salvar, enviar para um colega ou comentar';
-    if (S.fmt === 'foto') {
+    if (modoImg()) {
+      T = tarefaImagem(q, temF, temAss, cta);
+    } else if (S.fmt === 'foto') {
       T.push('Crie uma imagem para um post do Instagram sobre o tema ' + q + '.');
       T.push('- Formato vertical 4:5 (1080 × 1350 px).');
       if (temF) {
@@ -726,7 +782,9 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     var e = esp(), pac = S.pub === 'pacientes', clin = clinVoz();
     var cid = tr(S.cid);
     var L = [];
-    L.push('Você é estrategista de conteúdo para Instagram na área da odontologia, com experiência em comunicação em saúde. Vou passar o contexto, a tarefa e as regras. Siga tudo.');
+    L.push(modoImg()
+      ? 'Você é estrategista de conteúdo e diretor de arte para Instagram na área da odontologia, com experiência em comunicação em saúde. Vou passar o contexto, a tarefa e as regras. Siga tudo.'
+      : 'Você é estrategista de conteúdo para Instagram na área da odontologia, com experiência em comunicação em saúde. Vou passar o contexto, a tarefa e as regras. Siga tudo.');
     L.push('');
     L.push('Contexto:');
     L.push(quemSou(e, clin));
@@ -785,6 +843,8 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     var b = document.querySelectorAll('[data-fmt]');
     for (var i = 0; i < b.length; i++) { b[i].setAttribute('aria-pressed', b[i].getAttribute('data-fmt') === S.fmt ? 'true' : 'false'); }
     $('o-arte').hidden = S.fmt !== 'arte';
+    $('o-saida').hidden = !(S.fmt === 'arte' || S.fmt === 'stories');
+    $('h-saida').textContent = S.saida === 'imagem' ? 'Para colar no ChatGPT ou no Gemini: cada slide sai como imagem, com o texto já escrito.' : 'A IA escreve só o texto, e você monta os slides no criador de slides do app.';
     $('o-reels').hidden = S.fmt !== 'reels';
     $('o-legenda').hidden = S.fmt !== 'legenda';
     var pacs = S.pub === 'pacientes';
@@ -792,7 +852,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     $('o-tipo').hidden = !pacs;
     $('f-caso').hidden = !(pacs && S.tipo === 'caso');
     setSeg('voz', S.voz); setSeg('tipo', S.tipo);
-    setSeg('arte', S.arte); setSeg('dur', S.dur); setSeg('tam', S.tam); setSeg('pub', S.pub); setSeg('tom', S.tom);
+    setSeg('arte', S.arte); setSeg('saida', S.saida); setSeg('dur', S.dur); setSeg('tam', S.tam); setSeg('pub', S.pub); setSeg('tom', S.tom);
   }
 
   function renderTemas() {
@@ -871,11 +931,12 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     if (nf) { partes.push(nf + (nf === 1 ? ' foto' : ' fotos')); }
     if (logo) { partes.push('logomarca'); }
     var uso = S.fmt === 'foto' ? 'cole no ChatGPT ou no Gemini, que geram imagens.' : 'copie e cole no ChatGPT, no Claude ou no Gemini.';
+    if (modoImg()) { uso = 'cole no ChatGPT ou no Gemini, que geram as imagens. Escreva “próximo” para vir cada slide.'; }
     if (partes.length) { uso += ' Anexe as mesmas imagens, na ordem do prompt.'; }
     var slidesFmt = S.fmt === 'arte' || S.fmt === 'stories';
-    if (slidesFmt) { uso += ' Depois, cole a resposta em “Montar os slides”.'; }
-    $('ir-slides').hidden = !slidesFmt;
-    $('ia').hidden = S.fmt === 'foto';
+    if (slidesFmt && !modoImg()) { uso += ' Depois, cole a resposta em “Montar os slides”.'; }
+    $('ir-slides').hidden = !slidesFmt || modoImg();
+    $('ia').hidden = S.fmt === 'foto' || modoImg();
     $('rx-uso').textContent = uso;
     $('rx-anx').textContent = partes.length ? 'Anexos: ' + partes.join(' + ') : '';
     $('rx-anx').hidden = !partes.length;
