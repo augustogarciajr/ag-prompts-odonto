@@ -683,7 +683,15 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     T.push('- Fundo preto profundo (#080707), detalhes em dourado (#C5A065) e texto em branco quente (#F7F6F4). Visual elegante, sóbrio e premium, de clínica odontológica de alto padrão.');
     T.push('- Título em fonte serifada clássica de alto contraste, estilo Cormorant Garamond, grande. A palavra-chave do título em dourado e itálico. Texto de apoio em fonte sem serifa leve e limpa, estilo Jost, menor.');
     T.push('- Margens generosas, bastante espaço vazio, texto alinhado à esquerda, só dois tamanhos de letra por imagem. Um filete dourado fino como único enfeite.');
-    T.push('- Se faltar foto, use no fundo só texturas abstratas, formas geométricas ou objetos simples. Evite rostos, bocas e dentes realistas.');
+    T.push('- Quando a imagem tiver foto, escureça a foto com um degradê preto suave, para o texto ficar sempre legível.');
+    T.push('');
+    T.push('Fotos, ilustrações e design (faça como um designer profissional):');
+    T.push('- Nenhuma imagem pode ser só texto: ' + (post ? 'o post leva' : 'cada ' + (st ? 'tela' : 'slide') + ' leva') + ' uma foto ou ilustração bonita, criativa e de alta qualidade, que explique a ideia.');
+    T.push('- Busque as fotos e ilustrações na internet e em bancos de imagens de uso livre e comercial (Canva, Pexels, Unsplash, Pixabay). Nunca copie foto de site, perfil ou clínica de terceiros. Se você não conseguir buscar imagens, gere por IA apenas cenas e objetos e me avise em uma linha.');
+    T.push('- Escolha o tipo de imagem que melhor mostra cada ideia: consultório moderno e acolhedor, dentista atendendo, close de produto ou material, ilustração ou infográfico simples de como funciona, objetos do dia a dia. Exemplo, num tema de clareamento dental: o consultório, o dentista aplicando o gel, os produtos, uma ilustração de como o gel age, os cuidados e os efeitos colaterais.');
+    T.push('- Monte o design como um profissional: foto grande em tela cheia com o texto por cima, ou foto de um lado e texto do outro' + (post ? '' : '. Varie a composição entre ' + (st ? 'as telas' : 'os slides')) + ', sem perder a identidade visual abaixo.');
+    T.push('- Pessoas: foto de banco de imagens serve como cena ilustrativa (pessoa sorrindo, profissional atendendo), mas nunca a apresente como paciente ou resultado da clínica.' + (temF ? ' As fotos anexadas são reais, do Instituto S.A.: use-as para mostrar os profissionais e o ambiente, como estão.' : ' Se eu anexar fotos da equipe ou do consultório, elas são reais: use-as como estão.'));
+    T.push('- Se precisar gerar imagem por IA, evite bocas, dentes e alinhadores realistas em close, porque saem deformados. Prefira objetos, ambientes, materiais e ilustrações.');
     T.push('');
     T.push('Regras do texto dentro da imagem (importante):');
     T.push('- Escreva exatamente o texto que você definiu, em português do Brasil, com todos os acentos e sem erro. Não invente palavras, letras, números, logotipos, selos nem marcas d’água.');
@@ -844,7 +852,7 @@ footer{padding:26px max(5vw,16px) 112px;font-size:13.5px;line-height:1.5;color:v
     for (var i = 0; i < b.length; i++) { b[i].setAttribute('aria-pressed', b[i].getAttribute('data-fmt') === S.fmt ? 'true' : 'false'); }
     $('o-arte').hidden = S.fmt !== 'arte';
     $('o-saida').hidden = !(S.fmt === 'arte' || S.fmt === 'stories');
-    $('h-saida').textContent = S.saida === 'imagem' ? 'Para colar no ChatGPT ou no Gemini: cada slide sai como imagem, com o texto já escrito.' : 'A IA escreve só o texto, e você monta os slides no criador de slides do app.';
+    $('h-saida').textContent = S.saida === 'imagem' ? 'Para colar no ChatGPT ou no Gemini: cada slide sai como imagem pronta, com fotos, design e o texto já escrito.' : 'A IA escreve só o texto, e você monta os slides no criador de slides do app.';
     $('o-reels').hidden = S.fmt !== 'reels';
     $('o-legenda').hidden = S.fmt !== 'legenda';
     var pacs = S.pub === 'pacientes';
